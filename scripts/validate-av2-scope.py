@@ -6,7 +6,14 @@ import sys
 
 root=Path(__file__).resolve().parents[1]
 text=(root/'README.md').read_text(encoding='utf-8')
-assert '# Informe de Avance 2' in text
+cover = next(line for line in text.splitlines() if line.startswith('# '))
+if cover == '# Informe del Proyecto Final':
+    # The working report carries forward AV2. Its published PDF still has its original cover.
+    archived_pdf = 'output/pdf/upc-pre-202610-1asi0732-9100-teralume-report-av2.pdf'
+    assert f'({archived_pdf})' in text and (root / archived_pdf).is_file()
+    assert '| TB2.1 |' in text
+else:
+    assert cover == '# Informe de Avance 2', 'Unexpected report milestone'
 required=['6.1','6.1.1','6.1.2','6.1.3','6.1.4','6.2','6.2.1','6.2.1.1','6.2.1.2','6.2.2',
           '6.3','6.3.1','6.3.2','6.3.3','6.4','6.4.1','6.4.1.1','6.4.1.2','6.4.1.3',
           '6.4.2','6.4.2.1','6.4.2.2','6.4.2.3','6.4.2.4',

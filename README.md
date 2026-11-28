@@ -14,7 +14,9 @@
 **Profesor**<br>
 **Alex Humberto Sánchez Ponce**
 
-# Informe de Avance 2
+# Informe del Proyecto Final
+
+**TB2 · Versión de trabajo para el Release Review**
 
 **Startup: Teralume**<br>
 **Producto: EnergyCore**
@@ -56,16 +58,19 @@
 | AV2.7 | 09/11/2026 | Loa Rojas, Jean Franck | Incorporación de la auditoría realizada a AutoService, con información de ShiftTech, cronograma real, cinco hallazgos y capturas. Actualización del estado de la auditoría de retorno y del Performance de AV2. |
 | AV2.8 | 09/11/2026 | Loa Rojas, Jean Franck | Ejecución observada desde IntelliJ IDEA de los cinco tests del dashboard y de la suite Maven de 88 pruebas. Se incorporan capturas del código y de los resultados, con versión, entorno y registro de Surefire. |
 | AV2.9 | 09/11/2026 | Loa Rojas, Jean Franck | Incorporación del Markdown de auditoría recibido de ShiftTech y respuesta a sus seis observaciones. Se conserva el archivo original y se prepara en Markdown la auditoría de AutoService con sus ocho imágenes. |
+| TB2.1 | 28/11/2026 | Equipo Teralume · edición asistida | Versión de trabajo para la final. Análisis SonarQube del backend, la webapp y la landing, capturas de integración, entrega y despliegue, y reformulación de las cinco hipótesis con su criterio de decisión. |
 
 <div style="page-break-after: always;"></div>
 
 ## Alcance de Avance 2
 
+Esta versión para TB2 parte del [informe de AV2 entregado](output/pdf/upc-pre-202610-1asi0732-9100-teralume-report-av2.pdf). La revisión incorpora el análisis estático de tres componentes (§6.2.1.2), la evidencia de ejecución de los pipelines (§§7.1–7.3) y las hipótesis del experimento (§8.2.1). El alcance que se describe a continuación corresponde al hito de noviembre.
+
 El documento conserva los capítulos previos como antecedentes corregidos del proyecto acumulativo. El incremento de AV2 sigue la estructura enumerada del tercer hito del Enunciado, páginas 42-43: capítulo VI (6.1-6.4), capítulo VII (7.1-7.4) y capítulo VIII desde 8.1 hasta **8.3.2 To-Be Product Backlog**, además del registro de versiones, Student Outcome, avance de conclusiones, bibliografía y anexos.
 
-La [rúbrica vigente de S12 AV2](https://aulavirtual.upc.edu.pe/ultra/courses/_554468_1/assessment/_74454492_1/overview?courseId=_554468_1), consultada el 03/11/2026, exige también To-Be Sprint Backlogs y un benchmark de alternativas DevOps. Se incorpora la planificación de esos sprints en 8.3.2, con tareas de ingeniería de 4 a 8 horas estimadas. La entrega vence el 09/11/2026 a las 09:00 (UTC-5). La planificación no acredita implementación, ejecución del experimento ni resultados de TB2.
+La [rúbrica vigente de S12 AV2](https://aulavirtual.upc.edu.pe/ultra/courses/_554468_1/assessment/_74454492_1/overview?courseId=_554468_1), consultada el 03/11/2026, exige también To-Be Sprint Backlogs y un benchmark de alternativas DevOps. Se incorpora la planificación de esos sprints en 8.3.2, con tareas de ingeniería de 4 a 8 horas estimadas. El plazo de AV2 venció el 09/11/2026 a las 09:00 (UTC-5). La planificación no acredita implementación, ejecución del experimento ni resultados de TB2.
 
-Las estimaciones, umbrales de calidad y tamaños de muestra de 8.1-8.2 son propuestas de diseño. No constituyen resultados observados, participantes reclutados ni validación ejecutada. Para acompañar este informe se entrega la exposición grabada en AV1. La presentación editable y su PDF incluyen las correcciones de AV2.
+Las estimaciones, umbrales de calidad y tamaños de muestra de 8.1-8.2 son propuestas de diseño. No constituyen resultados observados, participantes reclutados ni validación ejecutada. AV2 se acompañó con la exposición grabada en AV1 y la presentación corregida para ese hito.
 
 ## Project Report Collaboration Insights
 
@@ -1406,6 +1411,24 @@ El análisis Dart más reciente terminó sin issues. La compilación Angular ter
 
 #### 6.2.1.2 Code Quality and Code Security
 
+**Análisis estático del 28 de noviembre de 2026.** Se evaluaron tres revisiones con SonarQube Community Build 26.11.0, en una instancia local. Se usó el perfil integrado *Sonar way core* para Java, TypeScript, JavaScript y HTML. La columna de incidencias cuenta hallazgos abiertos distintos. La duplicación expresa el porcentaje de líneas que SonarQube identifica como duplicadas.
+
+| Componente y revisión | Alcance del análisis | Líneas de código | Incidencias | Duplicación |
+|:--|:--|--:|--:|--:|
+| [Backend · `3f74d478`](https://github.com/teralume/energycore-platform/tree/3f74d4780a34f96958c6fe4626400d44a9a9f918) | Proyecto Maven, fuentes y pruebas Java | 15 460 | 5 | 0,0 % |
+| [Webapp · `dd4c9eb9`](https://github.com/teralume/energycore-webapp/tree/dd4c9eb934c8d70b735b2478adf5f41c2b1a6c64) | Aplicación Angular en `src`, con los archivos `.spec.ts` clasificados como pruebas | 42 902 | 76 | 1,6 % |
+| [Landing · `303f76b0`](https://github.com/teralume/energycore-website/tree/303f76b00090eb30ef0ac1bd99867e7832f1059e) | HTML, JavaScript y CSS de la página, con los tests en `test` | 3 974 | 0 | 6,1 % |
+
+![Resumen de SonarQube del backend de EnergyCore en la pestaña Overall Code](assets/evidence/tb2/sonarqube-backend.png)
+
+**Figura 6.2. Lectura del panel del backend.** El Quality Gate *Sonar way* devolvió `OK` en los tres análisis. Al ser la primera medición de cada proyecto, el servidor devolvió cero condiciones evaluadas. En *Overall Code*, dos hallazgos del backend afectan la seguridad, tres la fiabilidad y uno la mantenibilidad. Un mismo hallazgo afecta dos categorías, de ahí que el total de incidencias distintas sea cinco. El panel indica 0,0 % de cobertura porque este análisis carece de un informe JaCoCo importado. [Resultados del backend](assets/evidence/tb2/sonarqube-backend.json) · [Resultados de la webapp y la landing](assets/evidence/tb2/sonarqube-web.json).
+
+**Qué revisar primero.** En el backend, Sonar señaló la configuración de protección CSRF con impacto alto. Corresponde contrastarla con los mecanismos de autenticación de las rutas y comprobar la decisión con pruebas. En Angular, 32 hallazgos corresponden a etiquetas sin texto o sin asociación con el control de formulario (`Web:S6853`), y 20 al uso de promesas (`typescript:S6544`). La primera corrección se puede verificar enfocando el campo desde su etiqueta y comprobando su nombre accesible. En la landing, el escáner midió un 6,1 % de duplicación aun con cero incidencias abiertas.
+
+**Cómo repetir la medición.** Se selecciona la revisión de la tabla y se configura el servidor y el token mediante `SONAR_HOST_URL` y `SONAR_TOKEN`. Para Java se ejecuta `mvnw clean verify` con Temurin 17 y luego `mvnw test-compile org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar -Dsonar.projectKey=energycore-platform -Dsonar.qualitygate.wait=true`. Para los sitios se usó SonarScanner CLI 8.5.0.16571 con las rutas de fuentes y pruebas del [registro de los dos proyectos](assets/evidence/tb2/sonarqube-web.json). La medición fue local. La edición instalada carece de analizador Dart, por lo que la tabla cubre los tres componentes indicados.
+
+**Comprobación de las pruebas.** En esta revisión, JBR 21 produjo 11 fallos de aserción en Mockito. La repetición completa con Temurin 17, la versión mayor configurada en CI, terminó con 88 pruebas aprobadas. GitHub Actions confirmó las mismas 88 pruebas en el [run del 28 de noviembre](https://github.com/teralume/energycore-platform/actions/runs/46166048213).
+
 La revisión de calidad usa una matriz de controles preventivos y verificables.
 
 | Control | Implementación actual | Riesgo remanente / acción |
@@ -1900,6 +1923,10 @@ Se comparan GitHub Actions, GitLab CI/CD y Jenkins según seis criterios derivad
 
 **Fuente diagram-as-code:** [`ci-pipeline.puml`](assets/diagrams/source/ci-pipeline.puml).
 
+![Pasos completados del job del backend en GitHub Actions](assets/evidence/tb2/backend-ci.png)
+
+**Figura 7.1. Pruebas y compilación del backend.** El 28 de noviembre se ejecutó el workflow sobre `develop`. La revisión `3f74d478` pasó las 88 pruebas de JUnit y Cucumber, construyó la imagen y publicó el paquete. Los pasos se pueden abrir en el [job original de GitHub Actions](https://github.com/teralume/energycore-platform/actions/runs/46166048213/job/141043691859).
+
 | Repositorio | Static gate | Test gate | Build artifact |
 |:--|:--|:--|:--|
 | `energycore-platform` | Compilación Java y Dockerfile | JUnit unitario + integración Spring/H2 + Cucumber BDD | JAR, reportes Surefire e imagen Docker verificada |
@@ -1934,6 +1961,10 @@ La versión se asociará con un tag, release notes, checksums y una matriz de co
 
 ### 7.2.2 Stages Deployment Pipeline Components
 
+![Artefactos del backend publicados por la ejecución de CI](assets/evidence/tb2/backend-delivery.png)
+
+**Figura 7.2. Entrega del paquete verificado.** En la misma ejecución del 28 de noviembre, Actions publicó dos artefactos identificados con el SHA del backend. Uno contiene el JAR y el otro los resultados de Surefire. El resumen registra ambos tamaños y sus digestos. El job de Cloud Run se omitió en esta corrida. [Resumen y artefactos](https://github.com/teralume/energycore-platform/actions/runs/46166048213) · [Identificadores y digestos](assets/evidence/tb2/github-actions.json).
+
 La matriz distingue la implementación actual de su evolución propuesta. Las etapas objetivo no se contabilizan como jobs ejecutados en Actions.
 
 | Etapa | Control o salida | Estado comprobable |
@@ -1965,6 +1996,10 @@ El backend se empaqueta con un Dockerfile multi-stage y se ejecuta como usuario 
 </p>
 
 **Fuente diagram-as-code:** [`production-deployment.puml`](assets/diagrams/source/production-deployment.puml).
+
+![GitHub Pages muestra build y deploy de la landing con el enlace al sitio](assets/evidence/tb2/landing-deploy.png)
+
+**Figura 7.3. Despliegue de la landing.** El 5 de octubre, GitHub Pages construyó la revisión `303f76b` de `energycore-website` y publicó el sitio. El paso `deploy` terminó en 52 s y dejó el enlace a la landing. Este flujo pertenece al repositorio del sitio y es independiente del pipeline de Cloud Run. [Ejecución de Pages](https://github.com/teralume/energycore-website/actions/runs/37321268645) · [Job de despliegue](https://github.com/teralume/energycore-website/actions/runs/37321268645/job/111801103663).
 
 El rollback de Cloud Run debe seleccionar la revisión anterior; Firebase Hosting permite volver a una release previa; Android requiere publicar un nuevo APK corregido. La base de datos necesita migraciones compatibles hacia atrás antes de automatizar el rollback de aplicación.
 
@@ -2141,13 +2176,45 @@ El diseño compara tareas sobre datos sintéticos; no busca demostrar ahorro el�
 
 Se distingue la hipótesis estadística de la meta práctica. Detectar alguna mejora no demuestra, por sí solo, una reducción de 20 % o un aumento de 20 puntos porcentuales. Las metas se conservarán al interpretar estimaciones e intervalos.
 
-| ID y alcance | Hipótesis nula H0 | Hipótesis alternativa HA | Meta práctica |
-|:--|:--|:--|:--|
-| H1, primaria: tiempo en EC-01 | La razón de medianas de tiempo penalizado, tratamiento/control, es ≥ 1. | La razón de medianas es < 1. | Razón ≤ 0.80: al menos 20 % menos tiempo penalizado. |
-| H2, secundaria: éxito en EC-01 | La diferencia de éxito sin ayuda, tratamiento menos control, es ≤ 0. | La diferencia es > 0. | Aumento de al menos 0.20, es decir, 20 puntos porcentuales. |
-| H3, secundaria: no inferioridad de Android | Con el tratamiento, éxito Android menos éxito web es ≤ -0.10. | La diferencia es > -0.10. | Android no queda más de 10 puntos porcentuales por debajo de web; no se exige equivalencia ni se penaliza que Android resulte mejor. |
-| H4, secundaria: recuperación en EC-03 | La proporción de recuperación sin reiniciar sesión es ≤ 0.80. | La proporción es > 0.80. | Recuperar al menos 80 % de las tareas con interrupción inducida válida, sin comandos duplicados. |
-| H5, secundaria: errores en EC-02 | La proporción de participantes con una selección errónea usando la vista previa es ≥ la del control. | La proporción es menor que en el control. | Reducir esa proporción al menos 30 %, con tiempo penalizado no mayor a 1.15 veces el del control. |
+**H1 · ¿La recomendación ayuda a resolver antes una alerta de consumo alto?**
+
+**H0.** Entre responsables de hogares y administradores de pequeños negocios, la mediana del tiempo penalizado para resolver una alerta de consumo alto es igual o mayor con la tarjeta que muestra la causa probable y la acción recomendada que con el panel actual.
+
+**HA.** En esos dos segmentos, la mediana del tiempo penalizado para resolver esa alerta es menor con la tarjeta de recomendación que con el panel actual.
+
+**Decisión de producto (EC-01).** Una reducción del 20 % o más justificaría considerar el cambio junto con el éxito sin ayuda y los errores críticos. Si la persona abandona, pide ayuda o termina sin completar la acción, la tarea recibe 600 s en el análisis.
+
+**H2 · ¿Más personas eligen por sí mismas la acción correcta?**
+
+**H0.** Entre responsables de hogares y administradores de pequeños negocios, la proporción que resuelve correctamente una alerta de consumo alto sin ayuda en 600 s o menos es igual o menor con la tarjeta de recomendación que con el panel actual.
+
+**HA.** En la misma tarea de la alerta, una proporción mayor de responsables de hogares y negocios completa la acción correcta sin ayuda en 600 s con la tarjeta de recomendación que con el panel actual.
+
+**Decisión de producto (EC-01).** La meta es un aumento de 20 puntos porcentuales. Pasar de 60 % a 80 % ilustra ese umbral.
+
+**H3 · ¿La recomendación funciona con suficiente consistencia en Android y en la web?**
+
+**H0.** Al resolver una alerta con la misma tarjeta, la tasa de éxito sin ayuda en 600 s entre los participantes asignados a Android queda al menos 10 puntos porcentuales por debajo de la de los asignados a la web.
+
+**HA.** Al resolver la alerta con la tarjeta, la diferencia de éxito sin ayuda en 600 s entre Android y web, calculada como Android menos web, supera −10 puntos porcentuales.
+
+**Decisión de producto (EC-01).** El margen de no inferioridad es 10 puntos porcentuales. La comparación conserva los pesos previstos para hogares y negocios en ambas plataformas.
+
+**H4 · ¿Se puede retomar la tarea después de una interrupción de red?**
+
+**H0.** Entre los participantes de hogares y negocios que sufren la interrupción de prueba, el 80 % o menos recupera la tarea con el botón «Reintentar» dentro de los 120 s posteriores al retorno de la red, sin volver a iniciar sesión ni duplicar comandos.
+
+**HA.** En esa prueba de desconexión, más del 80 % de los participantes que sufren el corte recupera la tarea en 120 s con «Reintentar», manteniendo la sesión y enviando el comando una sola vez.
+
+**Decisión de producto (EC-03).** Se evalúa la interfaz de recuperación contra un umbral fijo. Al informar el resultado se mostrarán el número de recuperaciones y el de interrupciones válidas.
+
+**H5 · ¿La vista previa evita seleccionar dispositivos equivocados?**
+
+**H0.** Al aplicar una acción a un grupo de dispositivos de prueba, la proporción de responsables de hogares y negocios que selecciona al menos un dispositivo equivocado es igual o mayor con la vista previa de dispositivos afectados que con la confirmación genérica.
+
+**HA.** En la misma tarea de grupo, la proporción de responsables de hogares y negocios que selecciona al menos un dispositivo equivocado es menor con la vista previa que con la confirmación genérica.
+
+**Decisión de producto (EC-02).** La meta es reducir en al menos 30 % la proporción de personas con una selección errónea. La mediana del tiempo penalizado con la vista previa debe quedar dentro de 1,15 veces la del control.
 
 El tiempo penalizado y los denominadores se definen en 8.2.3. Si el control de EC-02 no registra errores, la reducción relativa no se puede calcular: se informará la diferencia absoluta y no se atribuirá un 30 % de mejora.
 
