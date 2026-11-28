@@ -1,0 +1,74 @@
+{
+  "backend": {
+    "conclusion": "success",
+    "createdAt": "2026-11-28T16:36:22Z",
+    "databaseId": 46166048213,
+    "event": "workflow_dispatch",
+    "headBranch": "develop",
+    "headSha": "3f74d4780a34f96958c6fe4626400d44a9a9f918",
+    "jobs": [
+      {
+        "name": "CI - Tests and container build",
+        "databaseId": 141043691859,
+        "conclusion": "success",
+        "url": "https://github.com/teralume/energycore-platform/actions/runs/46166048213/job/141043691859"
+      },
+      {
+        "name": "CD - Cloud Run when enabled",
+        "databaseId": 141044069230,
+        "conclusion": "skipped",
+        "url": "https://github.com/teralume/energycore-platform/actions/runs/46166048213/job/141044069230"
+      }
+    ],
+    "url": "https://github.com/teralume/energycore-platform/actions/runs/46166048213",
+    "artifacts": [
+      {
+        "id": 15271407350,
+        "name": "energycore-platform-test-reports-3f74d4780a34f96958c6fe4626400d44a9a9f918",
+        "size_in_bytes": 64292,
+        "digest": "sha256:4d964cfa8f26bc1ab869ac0624c1022b2e025490a498ca9c4a308ef8a4437c5b"
+      },
+      {
+        "id": 15271129667,
+        "name": "energycore-platform-3f74d4780a34f96958c6fe4626400d44a9a9f918",
+        "size_in_bytes": 61087067,
+        "digest": "sha256:0775ded5abe666a658562dc589273c9b3877d3e106b07c7340542104a8440872"
+      }
+    ],
+    "surefireSummary": "Tests run: 88, Failures: 0, Errors: 0, Skipped: 0"
+  },
+  "landingPages": {
+    "conclusion": "success",
+    "createdAt": "2026-10-05T14:00:43Z",
+    "databaseId": 37321268645,
+    "event": "dynamic",
+    "headBranch": "main",
+    "headSha": "303f76b00090eb30ef0ac1bd99867e7832f1059e",
+    "jobs": [
+      {
+        "name": "build",
+        "databaseId": 111800656377,
+        "conclusion": "success",
+        "url": "https://github.com/teralume/energycore-website/actions/runs/37321268645/job/111800656377"
+      },
+      {
+        "name": "report-build-status",
+        "databaseId": 111801103586,
+        "conclusion": "success",
+        "url": "https://github.com/teralume/energycore-website/actions/runs/37321268645/job/111801103586"
+      },
+      {
+        "name": "deploy",
+        "databaseId": 111801103663,
+        "conclusion": "success",
+        "url": "https://github.com/teralume/energycore-website/actions/runs/37321268645/job/111801103663"
+      }
+    ],
+    "url": "https://github.com/teralume/energycore-website/actions/runs/37321268645"
+  },
+  "captures": {
+    "backend-ci.png": "af4c718de79eaa41ee4c36abfb92f7771dea9beb95a7dce2042dc88b75ae2cc6",
+    "backend-delivery.png": "5b13b57e6f9666942851c5a1015c7ca91f69775306b39677f2bab8771f5f76ee",
+    "landing-deploy.png": "732e38b5c2c9946f0fc4e862d8b42614dcaf81800b02b2d6d9e9ec422115a9f0"
+  }
+}

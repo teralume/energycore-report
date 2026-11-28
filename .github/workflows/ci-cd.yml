@@ -39,6 +39,7 @@ jobs:
             assets/evidence/implemented/av2-*.json
             assets/evidence/av2
             assets/evidence/av2-ci
+            assets/evidence/tb2
             delivery
             output/docx
             output/markdown
