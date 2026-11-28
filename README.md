@@ -59,6 +59,7 @@
 | AV2.8 | 09/11/2026 | Loa Rojas, Jean Franck | Ejecución observada desde IntelliJ IDEA de los cinco tests del dashboard y de la suite Maven de 88 pruebas. Se incorporan capturas del código y de los resultados, con versión, entorno y registro de Surefire. |
 | AV2.9 | 09/11/2026 | Loa Rojas, Jean Franck | Incorporación del Markdown de auditoría recibido de ShiftTech y respuesta a sus seis observaciones. Se conserva el archivo original y se prepara en Markdown la auditoría de AutoService con sus ocho imágenes. |
 | TB2.1 | 28/11/2026 | Equipo Teralume · edición asistida | Versión de trabajo para la final. Análisis SonarQube del backend, la webapp y la landing, capturas de integración, entrega y despliegue, y reformulación de las cinco hipótesis con su criterio de decisión. |
+| TB2.2 | 28/11/2026 | Equipo Teralume · edición asistida | Correcciones del backend y la webapp. Comparación de incidencias, cobertura y pruebas sobre las revisiones verificadas en GitFlow. |
 
 <div style="page-break-after: always;"></div>
 
@@ -1411,7 +1412,7 @@ El análisis Dart más reciente terminó sin issues. La compilación Angular ter
 
 #### 6.2.1.2 Code Quality and Code Security
 
-**Análisis estático del 28 de noviembre de 2026.** Se evaluaron tres revisiones con SonarQube Community Build 26.11.0, en una instancia local. Se usó el perfil integrado *Sonar way core* para Java, TypeScript, JavaScript y HTML. La columna de incidencias cuenta hallazgos abiertos distintos. La duplicación expresa el porcentaje de líneas que SonarQube identifica como duplicadas.
+**Medición inicial del 28 de noviembre de 2026.** Se evaluaron tres revisiones con SonarQube Community Build 26.11.0, en una instancia local. Se usó el perfil integrado *Sonar way core* para Java, TypeScript, JavaScript y HTML. La columna de incidencias cuenta hallazgos abiertos distintos. La duplicación expresa el porcentaje de líneas que SonarQube identifica como duplicadas.
 
 | Componente y revisión | Alcance del análisis | Líneas de código | Incidencias | Duplicación |
 |:--|:--|--:|--:|--:|
@@ -1423,11 +1424,30 @@ El análisis Dart más reciente terminó sin issues. La compilación Angular ter
 
 **Figura 6.2. Lectura del panel del backend.** El Quality Gate *Sonar way* devolvió `OK` en los tres análisis. Al ser la primera medición de cada proyecto, el servidor devolvió cero condiciones evaluadas. En *Overall Code*, dos hallazgos del backend afectan la seguridad, tres la fiabilidad y uno la mantenibilidad. Un mismo hallazgo afecta dos categorías, de ahí que el total de incidencias distintas sea cinco. El panel indica 0,0 % de cobertura porque este análisis carece de un informe JaCoCo importado. [Resultados del backend](assets/evidence/tb2/sonarqube-backend.json) · [Resultados de la webapp y la landing](assets/evidence/tb2/sonarqube-web.json).
 
-**Qué revisar primero.** En el backend, Sonar señaló la configuración de protección CSRF con impacto alto. Corresponde contrastarla con los mecanismos de autenticación de las rutas y comprobar la decisión con pruebas. En Angular, 32 hallazgos corresponden a etiquetas sin texto o sin asociación con el control de formulario (`Web:S6853`), y 20 al uso de promesas (`typescript:S6544`). La primera corrección se puede verificar enfocando el campo desde su etiqueta y comprobando su nombre accesible. En la landing, el escáner midió un 6,1 % de duplicación aun con cero incidencias abiertas.
+**Hallazgos de la medición inicial.** En el backend, Sonar señaló la configuración de protección CSRF con impacto alto. Corresponde contrastarla con los mecanismos de autenticación de las rutas y comprobar la decisión con pruebas. En Angular, 32 hallazgos corresponden a etiquetas sin texto o sin asociación con el control de formulario (`Web:S6853`), y 20 al uso de promesas (`typescript:S6544`). La primera corrección se puede verificar enfocando el campo desde su etiqueta y comprobando su nombre accesible. En la landing, el escáner midió un 6,1 % de duplicación aun con cero incidencias abiertas.
 
 **Cómo repetir la medición.** Se selecciona la revisión de la tabla y se configura el servidor y el token mediante `SONAR_HOST_URL` y `SONAR_TOKEN`. Para Java se ejecuta `mvnw clean verify` con Temurin 17 y luego `mvnw test-compile org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar -Dsonar.projectKey=energycore-platform -Dsonar.qualitygate.wait=true`. Para los sitios se usó SonarScanner CLI 8.5.0.16571 con las rutas de fuentes y pruebas del [registro de los dos proyectos](assets/evidence/tb2/sonarqube-web.json). La medición fue local. La edición instalada carece de analizador Dart, por lo que la tabla cubre los tres componentes indicados.
 
-**Comprobación de las pruebas.** En esta revisión, JBR 21 produjo 11 fallos de aserción en Mockito. La repetición completa con Temurin 17, la versión mayor configurada en CI, terminó con 88 pruebas aprobadas. GitHub Actions confirmó las mismas 88 pruebas en el [run del 28 de noviembre](https://github.com/teralume/energycore-platform/actions/runs/46166048213).
+**Comprobación inicial de las pruebas.** En la revisión inicial, JBR 21 produjo 11 fallos de aserción en Mockito. La repetición completa con Temurin 17, la versión mayor configurada en CI, terminó con 88 pruebas aprobadas. GitHub Actions confirmó las mismas 88 pruebas en el [run del 28 de noviembre](https://github.com/teralume/energycore-platform/actions/runs/46166048213).
+
+**Verificación después de las correcciones de TB2.** Se repitió la medición inicial en ambos proyectos y se analizaron las ramas de corrección con el mismo servidor, perfil y alcance de fuentes. El identificador de cada revisión permite consultar el código exacto. Los enlaces de las pruebas abren las ejecuciones de GitHub Actions.
+
+| Componente y revisión final | Incidencias antes → después | Pruebas aprobadas antes → después | Cobertura global final | Cobertura del código nuevo | Quality Gate final |
+|:--|--:|--:|--:|--:|:--|
+| [Backend](https://github.com/teralume/energycore-platform/pull/1) · [`54f8ae2f`](https://github.com/teralume/energycore-platform/tree/54f8ae2fbbeb2bd766b370caee7e755adba0e579) | 5 → 0 | [88](https://github.com/teralume/energycore-platform/actions/runs/46166048213) → [96](https://github.com/teralume/energycore-platform/actions/runs/46171910897) | 51,4 % | 83,3 % | OK |
+| [Webapp](https://github.com/teralume/energycore-webapp/pull/1) · [`3a880294`](https://github.com/teralume/energycore-webapp/tree/3a880294ce1635de5b96e6112782c4d2c72fc493) | 76 → 0 | [5](https://github.com/teralume/energycore-webapp/actions/runs/37321265630) → [43](https://github.com/teralume/energycore-webapp/actions/runs/46171947266) | 20,2 % | 85,4 % | OK |
+
+La primera medición carecía de archivos de cobertura. En la revisión final se importaron JaCoCo XML para Java y LCOV para Angular. El umbral del 80 % se aplica al código nuevo. La cobertura global indica cuánto del proyecto completo ejercita la suite. El registro conserva las condiciones, las métricas y los identificadores de cada análisis. [Comparación por regla, revisión y ejecución](assets/evidence/tb2/sonarqube-remediation.json).
+
+**Backend.** La API comprueba el origen de las escrituras de navegador y conserva la validación CSRF de Spring cuando la procedencia es ambigua. Las pruebas HTTP comprueban el origen de la web autorizada, las solicitudes con cookies, el rechazo de orígenes ajenos y el acceso del cliente nativo. En telemetría se calculan duraciones con zona horaria. La conversión de nombres conserva siglas e identificadores entrecomillados. En PostgreSQL 18 se comprobó que la reparación puede repetirse y conserva las restricciones ajenas a la columna de estado y respeta el esquema de destino. [Criterios de OWASP sobre procedencia de solicitudes](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html#fetch-metadata-headers).
+
+![Quality Gate del backend después de corregir los hallazgos de TB2](assets/evidence/tb2/sonarqube-backend-after.png)
+
+**Webapp.** Se asociaron las etiquetas a sus controles nativos, y Angular ahora espera la carga inicial de 20 páginas antes de declararlas estables. La suite comprueba también la selección de dispositivos, el filtro de fechas, las preferencias, los títulos de reportes y la interacción con la gráfica. La compilación de producción forma parte de la verificación en GitHub Actions.
+
+![Quality Gate de la webapp después de corregir los hallazgos de TB2](assets/evidence/tb2/sonarqube-webapp-after.png)
+
+**Reproducción.** En el backend, ejecutar `mvnw.cmd clean verify` con Java 17 y después el objetivo Sonar de Maven indicado arriba, en el mismo directorio y sin limpiar `target`. En la webapp, ejecutar `npm ci`, `npm run test:coverage`, `npm run build` y `sonar-scanner -Dsonar.qualitygate.wait=true` con el servidor y el token de análisis configurados. El archivo `sonar-project.properties` define el alcance y la ruta de LCOV.
 
 La revisión de calidad usa una matriz de controles preventivos y verificables.
 
