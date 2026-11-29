@@ -280,6 +280,8 @@ Accesos al producto. [Landing publicada](https://teralume.github.io/energycore-w
       - [8.6.2 Resumen usando GEES Framework · Matriz de evaluación ética y de impacto](#862-resumen-usando-gees-framework--matriz-de-evaluación-ética-y-de-impacto)
 - [Conclusiones](#conclusiones)
   - [Conclusiones y recomendaciones](#conclusiones-y-recomendaciones)
+  - [Video App Validation](#video-app-validation)
+  - [Video About-the-Team](#video-about-the-team)
 - [Bibliografía](#bibliografía)
 - [Anexos](#anexos)
   - [Evidencias nuevas de AV2](#evidencias-nuevas-de-av2)
