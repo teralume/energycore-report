@@ -1,0 +1,634 @@
+{
+  "recorded_at": "2026-11-29T20:08:27.086Z",
+  "browser": "158.0.4370.45",
+  "actor": "automated-browser",
+  "human_participants": 0,
+  "confirmation": "local_simulator",
+  "fixture": "assets/evidence/implemented/energy-power-smoke.json#snapshots[0]",
+  "runs": [
+    {
+      "width": 1280,
+      "variant": "control",
+      "scenario": "success",
+      "exportable": true,
+      "trace": {
+        "kind": "technical_rehearsal",
+        "protocol": "EC-01-v1",
+        "confirmation": "local_simulator",
+        "dataset": "energy-power-smoke/snapshot-0",
+        "variant": "control",
+        "session_id": "d171b5ef-8d7d-4ecd-855b-decffea6ac14",
+        "events": [
+          {
+            "event": "experiment_consent_recorded",
+            "event_id": "42882952-7360-4902-a011-687891ad6272",
+            "utc": "2026-11-29T20:08:20.837Z",
+            "accepted": true
+          },
+          {
+            "event": "experiment_variant_assigned",
+            "event_id": "22c22be5-ddd3-43d6-9eaf-fc4279040c5c",
+            "utc": "2026-11-29T20:08:20.837Z",
+            "variant": "control"
+          },
+          {
+            "event": "task_presented",
+            "event_id": "999fcb43-acab-446d-a938-597c83c896d1",
+            "utc": "2026-11-29T20:08:20.837Z",
+            "task_id": "pause_one_device",
+            "deadline_ms": 600000
+          },
+          {
+            "event": "energy_issue_identified",
+            "event_id": "b8791986-1a15-4e33-b179-ced822e1fefb",
+            "utc": "2026-11-29T20:08:20.928Z",
+            "device_id": 1,
+            "correct": false
+          },
+          {
+            "event": "energy_issue_identified",
+            "event_id": "b4a00eca-2377-4476-9395-ee16b8f4f0d5",
+            "utc": "2026-11-29T20:08:20.970Z",
+            "device_id": 3,
+            "correct": true
+          },
+          {
+            "event": "device_action_started",
+            "event_id": "51d52792-4fee-4c2c-ace0-f2c670522c47",
+            "utc": "2026-11-29T20:08:20.991Z",
+            "operation_id": "66ed118d-8ae9-442c-be8b-19a427c53ffd",
+            "device_id": 3,
+            "scope_size": 1
+          },
+          {
+            "event": "device_action_completed",
+            "event_id": "55772e05-a464-4026-b44c-05581d0a0325",
+            "utc": "2026-11-29T20:08:20.991Z",
+            "operation_id": "66ed118d-8ae9-442c-be8b-19a427c53ffd",
+            "device_id": 3,
+            "scope_size": 1
+          },
+          {
+            "event": "task_finished",
+            "event_id": "da0b0521-152d-4757-b188-97ed870662a0",
+            "utc": "2026-11-29T20:08:20.991Z",
+            "termination_reason": "success",
+            "completion_observed": true,
+            "task_success": 1,
+            "elapsed_ms": 154,
+            "time_to_correct_action_ms": 154,
+            "analysis_time_ms": 154,
+            "wrong_action_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "variant": "treatment",
+      "scenario": "success",
+      "exportable": true,
+      "trace": {
+        "kind": "technical_rehearsal",
+        "protocol": "EC-01-v1",
+        "confirmation": "local_simulator",
+        "dataset": "energy-power-smoke/snapshot-0",
+        "variant": "treatment",
+        "session_id": "05129b4a-65a4-4b57-aa03-01a02d523aef",
+        "events": [
+          {
+            "event": "experiment_consent_recorded",
+            "event_id": "43b6a205-e8a4-4e7f-9378-a0d633973cf1",
+            "utc": "2026-11-29T20:08:21.416Z",
+            "accepted": true
+          },
+          {
+            "event": "experiment_variant_assigned",
+            "event_id": "51fe21df-6f2e-4a45-84ae-874a0649b96b",
+            "utc": "2026-11-29T20:08:21.416Z",
+            "variant": "treatment"
+          },
+          {
+            "event": "task_presented",
+            "event_id": "e6846226-635d-44ac-8669-9e6fed4be261",
+            "utc": "2026-11-29T20:08:21.416Z",
+            "task_id": "pause_one_device",
+            "deadline_ms": 600000
+          },
+          {
+            "event": "energy_issue_identified",
+            "event_id": "8e36ac53-c509-4915-8e3d-5f43f07b2033",
+            "utc": "2026-11-29T20:08:21.492Z",
+            "device_id": 1,
+            "correct": false
+          },
+          {
+            "event": "energy_issue_identified",
+            "event_id": "c46a23aa-3636-4bb9-9ce1-2a3cef939960",
+            "utc": "2026-11-29T20:08:21.534Z",
+            "device_id": 3,
+            "correct": true
+          },
+          {
+            "event": "device_action_started",
+            "event_id": "6f642172-ed97-4a22-9b1f-98a1e981c35a",
+            "utc": "2026-11-29T20:08:21.553Z",
+            "operation_id": "3e5f8a06-32df-4f2e-a314-0be11baf2de6",
+            "device_id": 3,
+            "scope_size": 1
+          },
+          {
+            "event": "device_action_completed",
+            "event_id": "7cf2d4fc-4e4f-4e92-9a8f-fd4ba5658a62",
+            "utc": "2026-11-29T20:08:21.553Z",
+            "operation_id": "3e5f8a06-32df-4f2e-a314-0be11baf2de6",
+            "device_id": 3,
+            "scope_size": 1
+          },
+          {
+            "event": "task_finished",
+            "event_id": "5a8188b8-7eba-43f1-8439-17687c227d02",
+            "utc": "2026-11-29T20:08:21.553Z",
+            "termination_reason": "success",
+            "completion_observed": true,
+            "task_success": 1,
+            "elapsed_ms": 137,
+            "time_to_correct_action_ms": 137,
+            "analysis_time_ms": 137,
+            "wrong_action_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "variant": "control",
+      "scenario": "help",
+      "exportable": true,
+      "trace": {
+        "kind": "technical_rehearsal",
+        "protocol": "EC-01-v1",
+        "confirmation": "local_simulator",
+        "dataset": "energy-power-smoke/snapshot-0",
+        "variant": "control",
+        "session_id": "91863782-8889-47d6-970f-3d977c0ecb09",
+        "events": [
+          {
+            "event": "experiment_consent_recorded",
+            "event_id": "c849deef-5936-4245-bea7-fa656849e657",
+            "utc": "2026-11-29T20:08:21.910Z",
+            "accepted": true
+          },
+          {
+            "event": "experiment_variant_assigned",
+            "event_id": "3333428d-1105-4dc0-a1b0-3ebb55ed3267",
+            "utc": "2026-11-29T20:08:21.910Z",
+            "variant": "control"
+          },
+          {
+            "event": "task_presented",
+            "event_id": "fba00fc6-87bc-48ef-9f65-721bf300e829",
+            "utc": "2026-11-29T20:08:21.911Z",
+            "task_id": "pause_one_device",
+            "deadline_ms": 600000
+          },
+          {
+            "event": "task_help_requested",
+            "event_id": "d7a575ca-2d43-4290-9da6-f8e9943b813c",
+            "utc": "2026-11-29T20:08:21.950Z"
+          },
+          {
+            "event": "task_finished",
+            "event_id": "b30b0d9f-e767-4c88-b007-d95fb228263c",
+            "utc": "2026-11-29T20:08:21.950Z",
+            "termination_reason": "help",
+            "completion_observed": false,
+            "task_success": 0,
+            "elapsed_ms": 39,
+            "time_to_correct_action_ms": null,
+            "analysis_time_ms": 600000,
+            "wrong_action_count": 0
+          }
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "variant": "treatment",
+      "scenario": "abandoned",
+      "exportable": true,
+      "trace": {
+        "kind": "technical_rehearsal",
+        "protocol": "EC-01-v1",
+        "confirmation": "local_simulator",
+        "dataset": "energy-power-smoke/snapshot-0",
+        "variant": "treatment",
+        "session_id": "0eea0d61-fdf9-4911-9911-7bf66df49918",
+        "events": [
+          {
+            "event": "experiment_consent_recorded",
+            "event_id": "9a1da0f6-192f-4201-a6be-b453867eee6b",
+            "utc": "2026-11-29T20:08:22.290Z",
+            "accepted": true
+          },
+          {
+            "event": "experiment_variant_assigned",
+            "event_id": "5a7ae94c-16bc-4248-8630-073f5f383de4",
+            "utc": "2026-11-29T20:08:22.290Z",
+            "variant": "treatment"
+          },
+          {
+            "event": "task_presented",
+            "event_id": "bb71be6c-fb74-4e3e-b111-cbae67f49c3e",
+            "utc": "2026-11-29T20:08:22.291Z",
+            "task_id": "pause_one_device",
+            "deadline_ms": 600000
+          },
+          {
+            "event": "task_finished",
+            "event_id": "b9ac1ab5-4ca4-4eb9-ae54-8886809174ba",
+            "utc": "2026-11-29T20:08:22.331Z",
+            "termination_reason": "abandoned",
+            "completion_observed": false,
+            "task_success": 0,
+            "elapsed_ms": 40,
+            "time_to_correct_action_ms": null,
+            "analysis_time_ms": 600000,
+            "wrong_action_count": 0
+          }
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "variant": "control",
+      "scenario": "timeout",
+      "exportable": true,
+      "trace": {
+        "kind": "technical_rehearsal",
+        "protocol": "EC-01-v1",
+        "confirmation": "local_simulator",
+        "dataset": "energy-power-smoke/snapshot-0",
+        "variant": "control",
+        "session_id": "91f30ff4-d595-4c40-9901-26fdb1e4c53f",
+        "events": [
+          {
+            "event": "experiment_consent_recorded",
+            "event_id": "ae17346d-bf60-4ba1-91f0-362c4dfc9e76",
+            "utc": "2026-11-29T20:08:22.666Z",
+            "accepted": true
+          },
+          {
+            "event": "experiment_variant_assigned",
+            "event_id": "bb5fdf58-8610-442a-aa08-b5bee9729522",
+            "utc": "2026-11-29T20:08:22.666Z",
+            "variant": "control"
+          },
+          {
+            "event": "task_presented",
+            "event_id": "7b5e8635-9f45-4fed-ab33-4eb8d3dfc215",
+            "utc": "2026-11-29T20:08:22.666Z",
+            "task_id": "pause_one_device",
+            "deadline_ms": 600000
+          },
+          {
+            "event": "task_finished",
+            "event_id": "dc0234eb-8567-4b46-afcd-aa2ccb4e3b67",
+            "utc": "2026-11-29T20:18:22.689Z",
+            "termination_reason": "timeout",
+            "completion_observed": false,
+            "task_success": 0,
+            "elapsed_ms": 600023,
+            "time_to_correct_action_ms": null,
+            "analysis_time_ms": 600000,
+            "wrong_action_count": 0
+          }
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "variant": "treatment",
+      "scenario": "withdraw",
+      "exportable": false
+    },
+    {
+      "width": 1280,
+      "variant": "control",
+      "scenario": "decline",
+      "exportable": false
+    },
+    {
+      "width": 390,
+      "variant": "control",
+      "scenario": "success",
+      "exportable": true,
+      "trace": {
+        "kind": "technical_rehearsal",
+        "protocol": "EC-01-v1",
+        "confirmation": "local_simulator",
+        "dataset": "energy-power-smoke/snapshot-0",
+        "variant": "control",
+        "session_id": "d48c0b5d-afbd-483e-9f9e-f0096b9a00c1",
+        "events": [
+          {
+            "event": "experiment_consent_recorded",
+            "event_id": "8578dbcd-4275-4e4f-abab-627a5504341c",
+            "utc": "2026-11-29T20:08:23.709Z",
+            "accepted": true
+          },
+          {
+            "event": "experiment_variant_assigned",
+            "event_id": "0fb29e47-92b5-4384-b277-87e12064c653",
+            "utc": "2026-11-29T20:08:23.709Z",
+            "variant": "control"
+          },
+          {
+            "event": "task_presented",
+            "event_id": "f8518a0e-6d2a-4b20-8384-861846312a58",
+            "utc": "2026-11-29T20:08:23.709Z",
+            "task_id": "pause_one_device",
+            "deadline_ms": 600000
+          },
+          {
+            "event": "energy_issue_identified",
+            "event_id": "ba46a409-90af-4739-83e3-2b03bff66198",
+            "utc": "2026-11-29T20:08:23.754Z",
+            "device_id": 1,
+            "correct": false
+          },
+          {
+            "event": "energy_issue_identified",
+            "event_id": "71bcf914-b89c-4dcf-bbee-b0fcb3233447",
+            "utc": "2026-11-29T20:08:23.796Z",
+            "device_id": 3,
+            "correct": true
+          },
+          {
+            "event": "device_action_started",
+            "event_id": "6d0d697a-55b7-4f5e-8703-eed41c1ac4e3",
+            "utc": "2026-11-29T20:08:23.817Z",
+            "operation_id": "809c90d9-4cff-4b20-89c7-5de272789b20",
+            "device_id": 3,
+            "scope_size": 1
+          },
+          {
+            "event": "device_action_completed",
+            "event_id": "59f07c6d-66f4-4d50-876f-9cac558855b8",
+            "utc": "2026-11-29T20:08:23.817Z",
+            "operation_id": "809c90d9-4cff-4b20-89c7-5de272789b20",
+            "device_id": 3,
+            "scope_size": 1
+          },
+          {
+            "event": "task_finished",
+            "event_id": "25ba95af-0d2b-495d-af40-5ef62e33c7c2",
+            "utc": "2026-11-29T20:08:23.817Z",
+            "termination_reason": "success",
+            "completion_observed": true,
+            "task_success": 1,
+            "elapsed_ms": 108,
+            "time_to_correct_action_ms": 108,
+            "analysis_time_ms": 108,
+            "wrong_action_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "width": 390,
+      "variant": "treatment",
+      "scenario": "success",
+      "exportable": true,
+      "trace": {
+        "kind": "technical_rehearsal",
+        "protocol": "EC-01-v1",
+        "confirmation": "local_simulator",
+        "dataset": "energy-power-smoke/snapshot-0",
+        "variant": "treatment",
+        "session_id": "c68cdd77-db85-48b7-904c-08743bbd23d6",
+        "events": [
+          {
+            "event": "experiment_consent_recorded",
+            "event_id": "fed7c530-75dc-4709-a437-69d4f99f4997",
+            "utc": "2026-11-29T20:08:24.404Z",
+            "accepted": true
+          },
+          {
+            "event": "experiment_variant_assigned",
+            "event_id": "34f02f91-ada2-4987-ac31-817173cbac72",
+            "utc": "2026-11-29T20:08:24.404Z",
+            "variant": "treatment"
+          },
+          {
+            "event": "task_presented",
+            "event_id": "c9203545-be42-42ce-b261-02665232efa5",
+            "utc": "2026-11-29T20:08:24.404Z",
+            "task_id": "pause_one_device",
+            "deadline_ms": 600000
+          },
+          {
+            "event": "energy_issue_identified",
+            "event_id": "a47e30d7-343f-4faf-bb91-cf5c642aac8f",
+            "utc": "2026-11-29T20:08:24.457Z",
+            "device_id": 1,
+            "correct": false
+          },
+          {
+            "event": "energy_issue_identified",
+            "event_id": "3d9a0f0e-bece-407d-9bf2-c91b8f2c378e",
+            "utc": "2026-11-29T20:08:24.519Z",
+            "device_id": 3,
+            "correct": true
+          },
+          {
+            "event": "device_action_started",
+            "event_id": "a43b694f-6613-421f-b0c4-6f252c20273b",
+            "utc": "2026-11-29T20:08:24.540Z",
+            "operation_id": "ee6f244c-dba8-420c-94fa-3bcfc5cdee2c",
+            "device_id": 3,
+            "scope_size": 1
+          },
+          {
+            "event": "device_action_completed",
+            "event_id": "a7541cc1-9941-4ccd-91fa-ebfb0ab510c9",
+            "utc": "2026-11-29T20:08:24.540Z",
+            "operation_id": "ee6f244c-dba8-420c-94fa-3bcfc5cdee2c",
+            "device_id": 3,
+            "scope_size": 1
+          },
+          {
+            "event": "task_finished",
+            "event_id": "335def4d-4975-41ae-ab73-99b86870cd8f",
+            "utc": "2026-11-29T20:08:24.540Z",
+            "termination_reason": "success",
+            "completion_observed": true,
+            "task_success": 1,
+            "elapsed_ms": 136,
+            "time_to_correct_action_ms": 136,
+            "analysis_time_ms": 136,
+            "wrong_action_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "width": 390,
+      "variant": "control",
+      "scenario": "help",
+      "exportable": true,
+      "trace": {
+        "kind": "technical_rehearsal",
+        "protocol": "EC-01-v1",
+        "confirmation": "local_simulator",
+        "dataset": "energy-power-smoke/snapshot-0",
+        "variant": "control",
+        "session_id": "cc6d184b-c885-41ba-b87b-83279f931ef4",
+        "events": [
+          {
+            "event": "experiment_consent_recorded",
+            "event_id": "9ac0b173-880f-4072-990c-53f99dac1145",
+            "utc": "2026-11-29T20:08:25.083Z",
+            "accepted": true
+          },
+          {
+            "event": "experiment_variant_assigned",
+            "event_id": "5d4d3417-5dd0-41ba-9adc-49b112cfdce9",
+            "utc": "2026-11-29T20:08:25.083Z",
+            "variant": "control"
+          },
+          {
+            "event": "task_presented",
+            "event_id": "b363ce99-3f6c-4e4a-98cf-170815a41753",
+            "utc": "2026-11-29T20:08:25.084Z",
+            "task_id": "pause_one_device",
+            "deadline_ms": 600000
+          },
+          {
+            "event": "task_help_requested",
+            "event_id": "a4be3e9c-37a2-4b1e-bfbf-4245c1e6fe42",
+            "utc": "2026-11-29T20:08:25.130Z"
+          },
+          {
+            "event": "task_finished",
+            "event_id": "5613619b-5532-4fab-ab4b-85d99737c33a",
+            "utc": "2026-11-29T20:08:25.130Z",
+            "termination_reason": "help",
+            "completion_observed": false,
+            "task_success": 0,
+            "elapsed_ms": 46,
+            "time_to_correct_action_ms": null,
+            "analysis_time_ms": 600000,
+            "wrong_action_count": 0
+          }
+        ]
+      }
+    },
+    {
+      "width": 390,
+      "variant": "treatment",
+      "scenario": "abandoned",
+      "exportable": true,
+      "trace": {
+        "kind": "technical_rehearsal",
+        "protocol": "EC-01-v1",
+        "confirmation": "local_simulator",
+        "dataset": "energy-power-smoke/snapshot-0",
+        "variant": "treatment",
+        "session_id": "46811f18-872f-45fe-8cda-fd57204e82ff",
+        "events": [
+          {
+            "event": "experiment_consent_recorded",
+            "event_id": "46fd37b7-fca8-401f-ad6d-ca29332292b4",
+            "utc": "2026-11-29T20:08:25.604Z",
+            "accepted": true
+          },
+          {
+            "event": "experiment_variant_assigned",
+            "event_id": "b3d87239-c8bc-4eb4-b49c-1a98fdda297f",
+            "utc": "2026-11-29T20:08:25.605Z",
+            "variant": "treatment"
+          },
+          {
+            "event": "task_presented",
+            "event_id": "1939bcea-0db6-436c-b701-b87606b06717",
+            "utc": "2026-11-29T20:08:25.605Z",
+            "task_id": "pause_one_device",
+            "deadline_ms": 600000
+          },
+          {
+            "event": "task_finished",
+            "event_id": "4acaa59f-16fc-4eac-9704-d9b18ab26e6b",
+            "utc": "2026-11-29T20:08:25.659Z",
+            "termination_reason": "abandoned",
+            "completion_observed": false,
+            "task_success": 0,
+            "elapsed_ms": 54,
+            "time_to_correct_action_ms": null,
+            "analysis_time_ms": 600000,
+            "wrong_action_count": 0
+          }
+        ]
+      }
+    },
+    {
+      "width": 390,
+      "variant": "control",
+      "scenario": "timeout",
+      "exportable": true,
+      "trace": {
+        "kind": "technical_rehearsal",
+        "protocol": "EC-01-v1",
+        "confirmation": "local_simulator",
+        "dataset": "energy-power-smoke/snapshot-0",
+        "variant": "control",
+        "session_id": "78c76eee-479b-4c7c-9a43-4c6bbe80185e",
+        "events": [
+          {
+            "event": "experiment_consent_recorded",
+            "event_id": "05b5cfe7-41b9-4759-b87e-546882ad7c5a",
+            "utc": "2026-11-29T20:08:26.145Z",
+            "accepted": true
+          },
+          {
+            "event": "experiment_variant_assigned",
+            "event_id": "153769a1-0e94-4555-86ac-17e6ff0bfe79",
+            "utc": "2026-11-29T20:08:26.145Z",
+            "variant": "control"
+          },
+          {
+            "event": "task_presented",
+            "event_id": "d77b30b5-1417-480c-8287-6412590022ac",
+            "utc": "2026-11-29T20:08:26.146Z",
+            "task_id": "pause_one_device",
+            "deadline_ms": 600000
+          },
+          {
+            "event": "task_finished",
+            "event_id": "18938b8c-4278-4384-99a7-175f2935353e",
+            "utc": "2026-11-29T20:18:26.152Z",
+            "termination_reason": "timeout",
+            "completion_observed": false,
+            "task_success": 0,
+            "elapsed_ms": 600006,
+            "time_to_correct_action_ms": null,
+            "analysis_time_ms": 600000,
+            "wrong_action_count": 0
+          }
+        ]
+      }
+    },
+    {
+      "width": 390,
+      "variant": "treatment",
+      "scenario": "withdraw",
+      "exportable": false
+    },
+    {
+      "width": 390,
+      "variant": "control",
+      "scenario": "decline",
+      "exportable": false
+    }
+  ]
+}

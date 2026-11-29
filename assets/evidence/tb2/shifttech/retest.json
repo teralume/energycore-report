@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-29",
+  "reviewer": "Teralume",
+  "original_android_attachments_received": false,
+  "origins": {
+    "landing": "GitHub Pages pública",
+    "web": "Angular TestBed",
+    "mobile": "Flutter widget tests; 360 and 430 logical pixels"
+  },
+  "web_source": "https://github.com/teralume/energycore-webapp/blob/2be1503560b527d997e2a4eee454df20be62acfa/src/app/shifttech-audit.spec.ts",
+  "mobile_source": "https://github.com/teralume/energycore-mobile/blob/ec00387515aefe53d8ef17290d95927361b7b61a/flutter/test/shifttech_audit_test.dart",
+  "findings": [
+    {
+      "id": "L-01",
+      "change": "El pie enlaza al acuerdo de servicio académico.",
+      "check": "Se enfocó el enlace en GitHub Pages y se abrió con Enter. El navegador llegó al encabezado del acuerdo en el informe.",
+      "evidence": "landing-retest.json"
+    },
+    {
+      "id": "L-02",
+      "change": "El bloque de precios explica que los tres botones abren el login y que el plan se elige dentro de la aplicación.",
+      "check": "Se verificaron el aviso y los tres destinos públicos. El recorrido observado termina en el acceso.",
+      "evidence": "L-02.png"
+    },
+    {
+      "id": "W-01",
+      "change": "El formulario asocia el mensaje de campo obligatorio con el nombre y comprueba también la dirección.",
+      "check": "La prueba abrió el diálogo con un nombre compuesto por espacios. El campo quedó marcado como inválido, el error apareció dentro del formulario y la fachada recibió cero llamadas de creación.",
+      "evidence": "https://github.com/teralume/energycore-webapp/blob/2be1503560b527d997e2a4eee454df20be62acfa/src/app/shifttech-audit.spec.ts"
+    },
+    {
+      "id": "W-02",
+      "change": "El mensaje de consumo vacío distingue la falta de asignación de la falta de lecturas.",
+      "check": "Se probaron dos estados de la sede activa, con y sin habitación asignada. Solo el primero activa el texto que explica la falta de lecturas del período.",
+      "evidence": "https://github.com/teralume/energycore-webapp/blob/2be1503560b527d997e2a4eee454df20be62acfa/src/app/shifttech-audit.spec.ts"
+    },
+    {
+      "id": "M-01",
+      "change": "La pestaña de gestión dice «Habitaciones» y el panel de energía conserva «Consumo por habitación».",
+      "check": "La etiqueta cupo completa a 360 y 430 píxeles lógicos. Tocarla abrió la habitación de prueba «Laboratorio».",
+      "evidence": "M-01.png"
+    },
+    {
+      "id": "M-02",
+      "change": "La lista desplazable y la acción «Nueva alerta» ocupan zonas verticales independientes.",
+      "check": "Con ocho alertas, se desplazó la lista hasta la última tarjeta. Su borde inferior quedó por encima del botón en los dos anchos.",
+      "evidence": "M-02.png"
+    }
+  ]
+}

@@ -62,10 +62,13 @@
 | TB2.2 | 28/11/2026 | Equipo Teralume · edición asistida | Correcciones del backend y la webapp. Comparación de incidencias, cobertura y pruebas sobre las revisiones verificadas en GitFlow. |
 | TB2.3 | 29/11/2026 | Equipo Teralume · edición asistida | Trazabilidad del ciclo To-Be, interpretación del corte, pauta de revisión y decisiones de pre lanzamiento. |
 | TB2.4 | 29/11/2026 | Equipo Teralume | Aportes y conclusiones individuales de los dos criterios ABET de TB2. Enlaces al informe de participación calificado. |
+| TB2.5 | 29/11/2026 | Equipo Teralume | Verificación de las seis correcciones de ShiftTech, ensayo técnico EC-01, release 4.0.0 y demostración narrada del producto. |
 
 <div style="page-break-after: always;"></div>
 
 ## Alcance de TB2 y antecedentes de Avance 2
+
+En el cierre de TB2 se publicaron la API y la webapp 4.0.0. Teralume volvió a comprobar las seis observaciones de ShiftTech (§6.4.2.4) y ejecutó 14 recorridos automáticos sobre las dos condiciones del experimento EC-01 (§8.4.1). Las hipótesis de uso requieren observaciones de participantes. [Descargar las evidencias y el ensayo reproducible](output/zip/upc-pre-202610-1asi0732-9100-teralume-artifacts-tb2.zip).
 
 Esta versión para TB2 parte del [informe de AV2 entregado](output/pdf/upc-pre-202610-1asi0732-9100-teralume-report-av2.pdf). La revisión incorpora el análisis estático de tres componentes (§6.2.1.2), la evidencia de ejecución de los pipelines (§§7.1–7.3) y las hipótesis del experimento (§8.2.1). Las secciones 8.3.3 a 8.6 incorporan la evidencia disponible para el cuarto hito. Se conservan a continuación los antecedentes de AV2.
 
@@ -1778,7 +1781,7 @@ Se recibió el Markdown de ShiftTech Solutions, equipo de AutoService del NRC 91
 | 09/11/2026 | Recepción del archivo aportado por el Team Leader. | Auditoria-EnergyCore.md, conservado sin modificar. |
 | 09/11/2026 | Lectura de las seis observaciones y registro de respuesta. | Contenido recibido en 6.4.2.3 y tratamiento en 6.4.2.4. |
 
-Las fechas de corrección y repetición de los recorridos se registrarán cuando esas actividades se ejecuten.
+El 29/11/2026 Teralume repitió los recorridos de la landing publicada y verificó los componentes Angular y Flutter modificados. Los entornos y resultados figuran en §6.4.2.4.
 
 #### 6.4.2.3 Contenido de auditoría recibida
 
@@ -1901,19 +1904,22 @@ Se revisó el reporte proporcionado por el equipo y se realizaron pruebas explor
 
 #### 6.4.2.4 Resumen de modificaciones para subsanar hallazgos
 
-Se registró la respuesta inicial a las seis observaciones. Esta edición incorpora el informe recibido y su tratamiento documental. Las correcciones funcionales y la comprobación posterior se registrarán con su commit y evidencia cuando se realicen.
+El 29 de noviembre Teralume verificó cada corrección en el entorno indicado. La transcripción precedente conserva la evaluación original de ShiftTech.
 
-| Hallazgo original | Prioridad recibida | Tratamiento inicial | Cambio a comprobar |
-|:--|:--|:--|:--|
-| L-01 | Media | Incorporado al registro de correcciones. | Enlazar el acuerdo de servicio desde la navegación pública y revisar su destino. |
-| L-02 | Baja | Contrastar el recorrido antes de decidir el cambio. | Comprobar si el plan seleccionado se conserva después del login. El propio auditor identifica el impacto como hipótesis. |
-| W-01 | Media | Incorporado al registro de correcciones. | Validar el nombre obligatorio junto al campo y garantizar que el mensaje de error sea visible sobre el diálogo. |
-| W-02 | Baja | Incorporado al registro de correcciones. | Distinguir habitaciones sin dispositivos asignados de aquellas que aún no tienen lecturas. |
-| M-01 | Media | Incorporado al registro de correcciones. | Utilizar Habitaciones como etiqueta breve y comprobar su visualización completa. Se conserva la referencia a la captura solicitada. |
-| M-02 | Baja | Incorporado al registro de correcciones. | Reservar espacio desplazable para el botón Nueva alerta y comprobar que no cubra tarjetas. Se conserva la referencia a la captura solicitada. |
+| Hallazgo | Cambio aplicado | Resultado de la comprobación |
+|:--|:--|:--|
+| L-01 | El pie enlaza al acuerdo de servicio académico. | Se enfocó el enlace en GitHub Pages y se abrió con Enter. El navegador llegó al encabezado del acuerdo en el informe. |
+| L-02 | El bloque de precios explica que los tres botones abren el login y que el plan se elige dentro de la aplicación. | Se verificaron el aviso y los tres destinos públicos. El recorrido observado termina en el acceso. |
+| W-01 | El formulario asocia el mensaje de campo obligatorio con el nombre y comprueba también la dirección. | La prueba abrió el diálogo con un nombre compuesto por espacios. El campo quedó marcado como inválido, el error apareció dentro del formulario y la fachada recibió cero llamadas de creación. |
+| W-02 | El mensaje de consumo vacío distingue la falta de asignación de la falta de lecturas. | Se probaron dos estados de la sede activa, con y sin habitación asignada. Solo el primero activa el texto que explica la falta de lecturas del período. |
+| M-01 | La pestaña de gestión dice «Habitaciones» y el panel de energía conserva «Consumo por habitación». | La etiqueta cupo completa a 360 y 430 píxeles lógicos. Tocarla abrió la habitación de prueba «Laboratorio». |
+| M-02 | La lista desplazable y la acción «Nueva alerta» ocupan zonas verticales independientes. | Con ocho alertas, se desplazó la lista hasta la última tarjeta. Su borde inferior quedó por encima del botón en los dos anchos. |
 
-La aplicación de los cambios se verificará con los pasos originales del auditor. Las observaciones de AutoService en 6.4.1 corresponden a la auditoría realizada por Teralume.
+[Recorrido en la landing pública](assets/evidence/tb2/shifttech/landing-retest.json) · [Pruebas Angular](https://github.com/teralume/energycore-webapp/blob/2be1503560b527d997e2a4eee454df20be62acfa/src/app/shifttech-audit.spec.ts) · [Pruebas Flutter](https://github.com/teralume/energycore-mobile/blob/ec00387515aefe53d8ef17290d95927361b7b61a/flutter/test/shifttech_audit_test.dart) · [Registro de los seis casos](assets/evidence/tb2/shifttech/retest.json).
 
+<p align="center"><img src="assets/evidence/tb2/shifttech/M-01.png" width="185" alt="Pestaña Habitaciones abierta en Flutter"> <img src="assets/evidence/tb2/shifttech/M-02.png" width="185" alt="Última alerta visible por encima de Nueva alerta"></p>
+
+**Figura 6.4.2.** Capturas propias de la repetición a 360 píxeles lógicos, con una sede y alertas de prueba. Los originales que ShiftTech mencionó siguen identificados en §6.4.2.3.
 
 # Capítulo VII DevOps Practices
 
@@ -2370,7 +2376,7 @@ Se mostrarán intervalos y tamaños de efecto, incluso si contradicen la expecta
 
 ### 8.2.8 Web and Mobile Tracking Plan
 
-La instrumentación es trabajo To-Be de TS-01, TS-02A y TS-02B. Los nombres siguientes constituyen el contrato propuesto; no se afirma que ya se recolecten. Web y Flutter deberán producir los mismos campos para una misma acción.
+El ensayo técnico implementa en el navegador parte del contrato de TS-01, TS-02A y TS-02B. El registro identifica condición, escenario y desenlace; la confirmación se etiqueta como simulación local. El contrato completo incluye eventos para la integración posterior con la API y Flutter.
 
 | Evento | Momento | Campos específicos |
 |:--|:--|:--|
@@ -2498,8 +2504,8 @@ El [desglose de los sprints](planning/sprint-planning-av2.md) y las 26 tareas de
 
 | Sprint | Qué se debe poder demostrar | Evidencia disponible al 29/11 |
 |:--|:--|:--|
-| 5 · Medición (52 h) | Una sesión conserva su variante y el rechazo del consentimiento impide nuevos eventos. | Hay un plan de seguimiento en §8.2.8. Falta una traza de asignación y exclusión en ambos clientes. |
-| 6 · Recomendación (40 h) | Ante la misma anomalía, la variante explica la causa y muestra qué dispositivos afectaría la acción. | Hay panel, lecturas y pruebas del control de dispositivos. Falta una ejecución identificada de la variante frente al panel de referencia. |
+| 5 · Medición (52 h) | Registrar la condición y respetar el rechazo o retiro. | EC-01 mantuvo una condición por recorrido y eliminó la traza al retirarse. Se comprobó en dos anchos de navegador. Queda la instrumentación nativa de Flutter. |
+| 6 · Recomendación (40 h) | Explicar la carga e identificar un único equipo. | Ambas condiciones mostraron 900, 350 y 120 W. Solo el tratamiento identificó la climatización y recomendó pausarla. El comando del ensayo se confirmó en memoria. |
 | 7 · Recuperación (40 h) | Al recuperar la red, un comando aceptado una vez produce un solo cambio y queda rastreable en los datos. | Hay suites y monitor del servicio. Falta correlacionar la interrupción, el reintento y el estado final en el mismo caso experimental. |
 
 #### 8.3.3.2 Implemented To-Be Landing Page Evidence
@@ -2508,7 +2514,7 @@ La landing publicada ofrece acceso a la aplicación. La prueba de navegación ST
 
 #### 8.3.3.3 Implemented To-Be Frontend-Web Application Evidence
 
-La candidata web estabiliza la carga inicial de 20 páginas y conecta las etiquetas de los selectores con sus botones nativos. Las pruebas comprueban, entre otros comportamientos, que la lista emita el dispositivo que el usuario eligió y que limpiar el filtro restablezca el historial. Estas correcciones reducen ambigüedades del panel que se usará como control. La CI del candidato aprobó 43 pruebas y compiló Angular. Para evaluar EC-01 todavía hace falta identificar la tarjeta de tratamiento y reproducir la misma anomalía en ambas variantes. [Cambios de la webapp](https://github.com/teralume/energycore-webapp/pull/1) · [Ejecución de CI](https://github.com/teralume/energycore-webapp/actions/runs/46171947266).
+La webapp 4.0.0 incorpora el ensayo EC-01 en una página de investigación. Las dos condiciones cargan la misma instantánea y permiten elegir un equipo y confirmar su pausa. El tratamiento incorpora la explicación. La traza se descarga al cerrar la tarea; las acciones del simulador se confirman localmente. [Código del ensayo](https://github.com/teralume/energycore-webapp/tree/2be1503560b527d997e2a4eee454df20be62acfa/public/experiments/ec-01) · [CI de main](https://github.com/teralume/energycore-webapp/actions/runs/46304921645).
 
 #### 8.3.3.4 Implemented To-Be Native-Mobile Application Evidence
 
@@ -2520,7 +2526,7 @@ El backend candidato corrige los intervalos de telemetría y comprueba la proced
 
 #### 8.3.3.6 Team Collaboration Insights
 
-El 29 de noviembre los repositorios de API y web tenían ramas y tags públicos para AV1 (1.0.0), TB1 (2.0.0) y AV2 (3.0.0). La web conservó el mismo SHA en TB1 y AV2. La 4.0.0 se preparó como borrador. Los PR técnicos registran código, pruebas y resultados por revisión. La aprobación de otro integrante y la promoción a main son los dos hitos que faltan para publicar TB2. [Releases del backend](https://github.com/teralume/energycore-platform/releases) · [Releases de la webapp](https://github.com/teralume/energycore-webapp/releases) · [PR del informe](https://github.com/teralume/energycore-report/pull/1).
+El 29/11/2026 el Team Leader autorizó la integración en develop y main sin esperar aprobación de un compañero. Después de verificar la CI de main, Teralume publicó [backend 4.0.0](https://github.com/teralume/energycore-platform/releases/tag/release/4.0.0) y [webapp 4.0.0](https://github.com/teralume/energycore-webapp/releases/tag/release/4.0.0). Ambos workflows verificaron y empaquetaron el código. Los jobs opcionales de despliegue de Cloud Run y Firebase quedaron omitidos. [CI de la API](https://github.com/teralume/energycore-platform/actions/runs/46304318761) · [CI de la webapp](https://github.com/teralume/energycore-webapp/actions/runs/46304921645).
 
 ### 8.3.4 To-Be Validation Interviews
 
@@ -2536,6 +2542,19 @@ La grabación de descubrimiento de §2.2.2 recoge cómo una persona identifica c
 
 #### 8.4.1 Analysis and Interpretation of Results
 
+**Ensayo técnico EC-01.** En una [instantánea de demostración](assets/evidence/implemented/energy-power-smoke.json), climatización, estación de trabajo e iluminación suman 1 370 W. La tarea pide pausar, en una sala que quedará vacía, solo el equipo de mayor potencia. El control muestra las tres lecturas; el tratamiento añade que la climatización aporta 900 W y recomienda actuar únicamente sobre ese equipo. Los botones de selección y confirmación son iguales.
+
+| Caso ejecutado | Resultado observado |
+|:--|:--|
+| Selección incorrecta seguida de la correcta | Cuatro recorridos, uno por condición y ancho, registraron un error, una sola confirmación y un único cierre. El inicio y la confirmación comparten identificador de operación. |
+| Ayuda, abandono y vencimiento | Seis recorridos cerraron con el motivo correspondiente. Se conservó el tiempo observado por separado de los 600 000 ms de penalización. Para el vencimiento se adelantó el reloj del navegador. |
+| Rechazo y retirada | En cuatro recorridos, rechazar o retirar el consentimiento dejó la memoria sin traza y sin opción de exportación. |
+| Alcance | Catorce recorridos en navegador a 1 280 y 390 px, diez trazas exportables y cero participantes. El tiempo de un agente automático no estima el tiempo de una persona; el ancho de 390 px comprueba la web estrecha. |
+
+![Panel de tratamiento del ensayo de recomendación](assets/evidence/tb2/ec01/treatment.png)
+
+**Figura 8.4.1.** La recomendación identifica un dispositivo y la persona conserva el control de la confirmación. El [panel de referencia](assets/evidence/tb2/ec01/control.png) presenta las mismas tres lecturas. El ZIP complementario permite abrir el archivo ec-01/index.html y ejecutar ambas condiciones sin cuenta. [Instrumento](https://github.com/teralume/energycore-webapp/tree/2be1503560b527d997e2a4eee454df20be62acfa/public/experiments/ec-01) · [Prueba reproducible](scripts/rehearse-ec01.cjs) · [Resultados y trazas](assets/evidence/tb2/ec01/rehearsal.json).
+
 | Pregunta del análisis | Resultado disponible | Interpretación |
 |:--|:--|:--|
 | ¿La candidata satisface los controles técnicos? | Backend 5 → 0 y webapp 76 → 0 incidencias abiertas. Cobertura de código nuevo 83,3 % y 85,4 %, respectivamente. | Ambos componentes superaron el umbral de 80 % con la misma configuración de análisis. La cobertura global quedó en 51,4 % y 20,2 %. |
@@ -2543,15 +2562,15 @@ La grabación de descubrimiento de §2.2.2 recoge cómo una persona identifica c
 | ¿Se mantiene el éxito entre plataformas (H3)? | Hay compilaciones y pruebas técnicas. Falta la misma tarea asignada y observada en web y Android. | La diferencia de éxito y su intervalo de confianza quedan sin estimar. |
 | ¿Se recupera la operación y disminuyen las selecciones erróneas (H4–H5)? | Falta un registro de interrupciones válidas y de selecciones por participante. | No hay denominador para la tasa de recuperación ni una tasa de error del control con la que comparar. |
 
-La decisión de producto es conservar el panel de referencia y preparar el ensayo de EC-01 antes de activar una recomendación para todos. El [registro de SonarQube y CI](assets/evidence/tb2/sonarqube-remediation.json) justifica la revisión técnica. El ahorro de electricidad requeriría además consumos medidos durante periodos comparables.
+El ensayo permite pasar a preparar las sesiones con personas: el instrumento distingue éxito autónomo, selección incorrecta, ayuda y abandono. El panel general sigue siendo la referencia. Una reducción del recibo requeriría además consumos y tarifas de períodos comparables.
 
 #### 8.4.2 Re-scored and Re-prioritized Question Backlog
 
-Se mantiene el orden de trabajo de §8.1.4 hasta disponer de las observaciones y del formato de puntuación de clase. La revisión técnica permite precisar qué evidencia cambiaría cada decisión.
+Después del ensayo, la primera decisión con usuarios sigue siendo EC-01 (ERQ-01 y ERQ-02). La tarea y la exportación ya se pueden reproducir. La recuperación tras perder la red y la paridad con Flutter requieren una comprobación técnica adicional. Las puntuaciones de §8.1.4 conservan su valor histórico hasta aplicar la pauta de clase.
 
 | Preguntas | Decisión del corte | Evidencia necesaria para volver a priorizar |
 |:--|:--|:--|
-| ERQ-01 y ERQ-02 · tiempo y acción correcta | Prepararlas juntas en EC-01. Medir el tiempo tiene sentido si queda registrado si la acción fue correcta y autónoma. | Por intento, variante, plataforma, tiempo, ayuda y desenlace. |
+| ERQ-01 y ERQ-02 · tiempo y acción correcta | Pasar del diseño de pantallas a observar la primera tarea en cada condición. | Registros consentidos de personas, con variante, tiempo, ayuda y desenlace. |
 | ERQ-05 · recuperación | Conservarla como comprobación de seguridad del flujo móvil. | Corte y retorno de red observados, tiempo de recuperación y recuento de cambios efectivos. |
 | ERQ-04 y ERQ-03 · alcance y paridad | Estudiar alcance con dispositivos de prueba y paridad con la misma tarea en los dos clientes. | Selecciones erróneas por condición y éxitos con denominadores comparables por plataforma. |
 
@@ -2560,6 +2579,8 @@ Las posiciones y puntuaciones numéricas anteriores siguen identificadas como l�
 ### 8.5 Continuous Learning
 
 #### 8.5.1 Shareback Session Artifacts: Learning Workflow
+
+Para reproducir el aprendizaje del equipo, abrir el ensayo del ZIP y comparar una selección incorrecta seguida de éxito con una retirada. La primera conserva el error en el JSON; la segunda elimina la traza. Esta diferencia explica por qué catorce recorridos produjeron diez trazas exportables.
 
 La siguiente pauta permite que otro integrante reproduzca los hallazgos en la revisión por pares. La constancia de la sesión se completará con su fecha, asistentes, observaciones y acuerdos cuando ocurra.
 
@@ -2573,7 +2594,9 @@ La siguiente pauta permite que otro integrante reproduzca los hallazgos en la re
 
 #### 8.6.1 About-the-Product Intro Video
 
-El video disponible presenta EnergyCore y su propuesta de monitoreo. La referencia publicada corresponde a Sprint 1 y se reutilizó en Sprint 2. Sirve para introducir el producto de base en la presentación. Un recorrido de TB2 tendrá que mostrar la candidata aprobada, su revisión y una tarea de extremo a extremo. [Ver la introducción de EnergyCore](https://youtu.be/4HOjUHXYUsA).
+La edición TB2 dura **1 min 13 s** y utiliza escenas de la grabación del Sprint 1. Muestra el centro operativo, los dispositivos, las rutinas, el consumo, las lecturas y los reportes, con narración y subtítulos en español. Los testimonios de los segmentos objetivo requieren material de las sesiones. [Ver la demostración en la landing](https://teralume.github.io/energycore-website/#product-demo) · [Descargar el MP4](output/media/tb2/upc-pre-202610-1asi0732-9100-teralume-about-the-product-sprint-1.mp4) · [Subtítulos](output/media/tb2/upc-pre-202610-1asi0732-9100-teralume-about-the-product-sprint-1.es.vtt).
+
+[![Fotogramas de la demostración de EnergyCore](assets/evidence/tb2/ec01/product-video.jpg)](https://teralume.github.io/energycore-website/#product-demo)
 
 #### 8.6.2 Resumen usando GEES Framework · Matriz de evaluación ética y de impacto
 
@@ -2584,11 +2607,13 @@ El video disponible presenta EnergyCore y su propuesta de monitoreo. La referenc
 | Ambiental | Una recomendación podría reducir tiempo de encendido. Mantener la confirmación de la persona a cargo antes de operar equipos. | Un equipo desconectado a destiempo puede trasladar o aumentar el consumo. Comparar kWh de periodos equivalentes y registrar efectos adversos. |
 | Social | Las personas usuarias necesitan entender el control, conservar su decisión y poder declinar la observación. Se verificó la asociación entre etiquetas y controles web. | Comprobar la tarea con teclado y con personas de ambos segmentos, recoger consentimiento y excluir datos identificables de los eventos. |
 
-La decisión de pre lanzamiento es reservar la candidata para revisión y demostración controlada. Para habilitar el tratamiento se necesitan trazas comparables de las variantes, consentimiento verificable y un ensayo de recuperación en Android. Las cuatro dimensiones se corresponden con los contextos de juicio profesional del [Student Outcome 4 de ABET](https://www.abet.org/wp-content/uploads/2025/12/2026-2027_EAC_Criteria.pdf).
+Se publicó el código de la API y de la webapp 4.0.0. La recomendación se ofrece en el ensayo de demostración. Para incorporarla al panel general hacen falta resultados de usuarios y una prueba de recuperación en Android. Las cuatro dimensiones de la matriz corresponden al [Student Outcome 4 de ABET](https://www.abet.org/wp-content/uploads/2025/12/2026-2027_EAC_Criteria.pdf).
 
 # Conclusiones
 
 ## Conclusiones y recomendaciones
+
+El ensayo de TB2 comprobó que las dos condiciones parten de los mismos 1 370 W, que el tratamiento identifica el equipo de 900 W y que un abandono recibe un cierre distinto de un éxito. Esto permite explicar cómo se medirán H1 y H2 en el piloto. Los catorce recorridos se ejecutaron por software. El efecto sobre el tiempo y el acierto de hogares y pequeños negocios sigue sin medirse.
 
 La ejecución local desde IntelliJ del 09/11/2026 aprobó las 88 pruebas del backend, con 28 casos JUnit y 60 escenarios Cucumber, sin fallos, errores u omisiones. Se conservan las capturas del código y de los resultados en 6.1.1 y 6.1.2.
 
@@ -2600,7 +2625,15 @@ El diseño de AV2 concentra la evaluación en una pregunta: si mostrar una expli
 
 Las 13 historias To-Be se descomponen en 26 tareas de 4 a 8 horas, con 132 horas estimadas y dependencias entre medición, tratamiento y recuperación. Esta planificación responde a la rúbrica de AV2. La tabla de §8.3.3 contrasta ese plan con los componentes demostrables en TB2. La decisión de pre lanzamiento depende de la validación del tratamiento.
 
-La inspección de AutoService produjo cinco hallazgos sobre navegación y accesibilidad del producto de ShiftTech. ShiftTech remitió una evaluación exploratoria de EnergyCore con seis observaciones sobre la landing, el cliente web y Android. El informe y la respuesta inicial están en 6.4.2. La validación con usuarios requiere aún sus registros de sesión. El guion, las fichas y los criterios de aceptación hacen esas actividades ejecutables, pero no reemplazan sus registros. El Student Outcome relaciona las contribuciones confirmadas por el Team Leader con decisiones sobre privacidad, interpretación de datos, claridad de la información y condiciones de operación. Las evidencias técnicas citadas conservan el alcance de lo que efectivamente comprobaron.
+Teralume identificó cinco hallazgos en AutoService. En sentido inverso, ShiftTech señaló seis observaciones de EnergyCore. Las seis se corrigieron y se volvieron a comprobar en la landing pública, los componentes Angular y los widgets Flutter. El lector puede repetir las pruebas desde los enlaces de §6.4.2.4.
+
+## Video App Validation
+
+La aplicación agrupa dispositivos por habitación y mantiene accesible la acción «Marcar todas» cuando hay varias alertas. El ensayo de §6.4.2.4 documenta ambas correcciones con widgets y pantallas de prueba. Para el video de validación se necesita una instalación desde Firebase App Distribution, la ejecución de una tarea en el dispositivo de un participante y su autorización para usar la grabación. La evidencia disponible en este corte corresponde a las pruebas de la aplicación. [Ver el flujo de compilación Android e iOS](https://github.com/teralume/energycore-mobile/actions/runs/46305918821).
+
+## Video About-the-Team
+
+La retrospectiva puede apoyarse en tres decisiones documentadas: ajustar los intervalos de las pruebas de reportes, corregir las seis observaciones de ShiftTech y separar los datos del ensayo EC-01 de las observaciones con personas. El cuadro Student Outcome identifica los aportes individuales y los criterios que cada integrante puede explicar ante cámara. La grabación de esta retrospectiva y los testimonios del equipo quedan a cargo de sus integrantes.
 
 # Bibliografía
 
@@ -2689,7 +2722,7 @@ Para esta entrega se conserva la grabación consolidada de AV1 con el nombre `up
 El contenido documental y la evidencia técnica no acreditan por sí solos estas actividades humanas:
 
 - Validación del producto: entre tres y cinco participantes por segmento, con consentimiento, registro, análisis de uso y video accesible. La entrevista previa a Catherine pertenece al needfinding.
-- Auditoría entre grupos: 6.4.1 documenta la inspección de AutoService y 6.4.2 incorpora el MD recibido de ShiftTech. Falta completar sus dos capturas referenciadas y registrar las correcciones y su nueva comprobación.
+- En AV2 se recibió la auditoría externa sin sus dos imágenes de Android. La nueva comprobación de Teralume se documenta en §6.4.2.4 con capturas propias y pruebas de regresión.
 - Revisión por pares: conservar la revisión de los cambios técnicos por otro integrante. La declaración de contribuciones no sustituye el registro de esa revisión.
 - Para la exposición se entrega el MP4 de AV1 identificado en el anexo. El Performance de AV2 recoge los aportes del cuadro ABET y las calificaciones de 20/20 con Cumplió a tiempo confirmadas por el Team Leader el 09/11/2026.
 
