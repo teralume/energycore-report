@@ -2,6 +2,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { pathToFileURL } = require('url');
+const { execFileSync } = require('child_process');
 
 const repoRoot = path.resolve(__dirname, '..');
 const inputPath = path.join(repoRoot, 'README.md');
@@ -69,6 +70,11 @@ async function main() {
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   fs.mkdirSync(tempDirectory, { recursive: true });
 
+  // Draft evidence is available on its GitFlow branch before the final release.
+  const revision = stage === 'tb2'
+    ? execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repoRoot, encoding: 'utf8' }).trim()
+    : 'main';
+  const sourceBase = `https://github.com/teralume/energycore-report/blob/${revision}/`;
   const markdown = fs.readFileSync(inputPath, 'utf8');
   const content = marked.parse(markdown, { gfm: true, breaks: false });
   const styles = extensionDirectory
@@ -99,6 +105,7 @@ async function main() {
     .student-outcome-table th:nth-child(3) { width: 22%; }
     tr, img, pre, blockquote { break-inside: avoid; }
     h1, h2, h3, h4 { break-after: avoid; }
+    p:has(> img[src*="evidence/tb2/"]) { break-after: avoid; }
     pre { white-space: pre-wrap; overflow-wrap: anywhere; }
     code { overflow-wrap: anywhere; }
     a { color: #5b21b6; text-decoration: none; }
@@ -117,7 +124,7 @@ async function main() {
   try {
     const page = await browser.newPage();
     await page.goto(pathToFileURL(tempHtmlPath).href, { waitUntil: 'load', timeout: 60000 });
-    await page.evaluate(async () => {
+    await page.evaluate(async (sourceBase) => {
       // Match the report's Markdown contents links, including accented titles.
       const slugs = new Map();
       for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
@@ -144,12 +151,12 @@ async function main() {
       for (const link of document.querySelectorAll('a[href]')) {
         const href = link.getAttribute('href');
         if (href && !/^(?:[a-z][a-z\d+.-]*:|#|\/\/)/i.test(href)) {
-          link.href = new URL(href, 'https://github.com/teralume/energycore-report/blob/main/').href;
+          link.href = new URL(href, sourceBase).href;
         }
       }
       await document.fonts.ready;
       await Promise.all(Array.from(document.images, (image) => image.decode()));
-    });
+    }, sourceBase);
     await page.pdf({
       path: outputPath,
       format: 'A4',
