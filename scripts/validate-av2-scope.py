@@ -2,6 +2,7 @@
 from pathlib import Path
 import re
 import json
+import hashlib
 import sys
 
 root=Path(__file__).resolve().parents[1]
@@ -23,12 +24,20 @@ required=['6.1','6.1.1','6.1.2','6.1.3','6.1.4','6.2','6.2.1','6.2.1.1','6.2.1.2
           '8.2','8.2.1','8.2.2','8.2.3','8.2.4','8.2.5','8.2.6','8.2.7','8.2.8','8.3','8.3.1','8.3.2']
 headings=re.findall(r'^#{1,6} (\d+(?:\.\d+)*)\s',text,re.M)
 assert not(set(required)-set(headings)),f'Missing AV2 headings: {set(required)-set(headings)}'
-for number in headings:
-    if number.startswith('8.'):
-        parts=tuple(map(int,number.split('.')))
-        assert parts < (8,3,3),f'Out-of-scope heading for AV2: {number}'
-for token in ('# Video App Validation','# Video About the Team'):
-    assert token not in text,f'Premature empty video section: {token}'
+if cover == '# Informe del Proyecto Final':
+    # Validate the delivered AV2 independently of later TB2 additions.
+    assert hashlib.sha256((root / archived_pdf).read_bytes()).hexdigest() == "57a310ba00adb89efc43117b490d9564bb51f58a508f905a4c47bd9db83bce1f"
+    final_sections = {'8.3.3', '8.3.3.1', '8.3.3.2', '8.3.3.3', '8.3.3.4', '8.3.3.5',
+                      '8.3.3.6', '8.3.4', '8.3.4.1', '8.3.4.2', '8.4', '8.4.1', '8.4.2',
+                      '8.5', '8.5.1', '8.6', '8.6.1', '8.6.2'}
+    assert final_sections.issubset(headings), 'Missing TB2 lifecycle sections'
+else:
+    for number in headings:
+        if number.startswith('8.'):
+            parts=tuple(map(int,number.split('.')))
+            assert parts < (8,3,3),f'Out-of-scope heading for AV2: {number}'
+    for token in ('# Video App Validation','# Video About the Team'):
+        assert token not in text,f'Premature empty video section: {token}'
 assert not re.search(r'^\| [567] \|.*(?:SP / Por iniciar|Propuesto / Por iniciar)',text,re.M)
 assert 'No se contabiliza como entrevista de validación' in text
 
