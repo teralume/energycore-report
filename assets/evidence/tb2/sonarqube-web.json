@@ -1,0 +1,104 @@
+[
+  {
+    "repository": "https://github.com/teralume/energycore-webapp",
+    "revision": "dd4c9eb934c8d70b735b2478adf5f41c2b1a6c64",
+    "sources": "src",
+    "tests": "src",
+    "scopeParameters": {
+      "sonar.sources": "src",
+      "sonar.tests": "src",
+      "sonar.test.inclusions": "**/*.spec.ts",
+      "sonar.exclusions": "**/*.spec.ts"
+    },
+    "server": "26.11.0.134175",
+    "scanner_cli": "8.5.0.16571",
+    "task": {
+      "id": "542dc89b-2150-447b-811c-5eddf93e793c",
+      "analysisId": "888b7d74-5e6d-4428-8fc8-4495edaed846",
+      "status": "SUCCESS",
+      "executedAt": "2026-11-28T11:43:53-0500"
+    },
+    "qualityGate": {
+      "status": "OK",
+      "conditions": [],
+      "ignoredConditions": false,
+      "caycStatus": "compliant"
+    },
+    "exitCode": 0,
+    "measures": {
+      "bugs": "26",
+      "code_smells": "50",
+      "duplicated_lines_density": "1.6",
+      "ncloc": "42902",
+      "files": "488",
+      "vulnerabilities": "0",
+      "security_hotspots": "0"
+    },
+    "openIssues": 76,
+    "mostFrequentRules": [
+      {
+        "val": "Web:S6853",
+        "count": 32,
+        "name": "Label elements should have a text label and an associated control"
+      },
+      {
+        "val": "typescript:S6544",
+        "count": 20,
+        "name": "Promises should not be misused"
+      },
+      {
+        "val": "typescript:S7651",
+        "count": 6,
+        "name": "Output bindings should not be named as standard DOM events"
+      }
+    ],
+    "qualityGateName": "Sonar way",
+    "issuesBySoftwareQuality": {
+      "MAINTAINABILITY": 14,
+      "SECURITY": 0,
+      "RELIABILITY": 70
+    }
+  },
+  {
+    "repository": "https://github.com/teralume/energycore-website",
+    "revision": "303f76b00090eb30ef0ac1bd99867e7832f1059e",
+    "sources": "index.html,script.js,styles.css",
+    "tests": "test",
+    "scopeParameters": {
+      "sonar.sources": "index.html,script.js,styles.css",
+      "sonar.tests": "test"
+    },
+    "server": "26.11.0.134175",
+    "scanner_cli": "8.5.0.16571",
+    "task": {
+      "id": "c8c5dd3f-75de-4ebf-90a4-388346e27b0e",
+      "analysisId": "3d047ad6-8678-46c8-93b0-feb4353fd641",
+      "status": "SUCCESS",
+      "executedAt": "2026-11-28T11:44:43-0500"
+    },
+    "qualityGate": {
+      "status": "OK",
+      "conditions": [],
+      "ignoredConditions": false,
+      "caycStatus": "compliant"
+    },
+    "exitCode": 0,
+    "measures": {
+      "bugs": "0",
+      "code_smells": "0",
+      "duplicated_lines_density": "6.1",
+      "ncloc": "3974",
+      "files": "3",
+      "vulnerabilities": "0",
+      "security_hotspots": "0"
+    },
+    "openIssues": 0,
+    "mostFrequentRules": [],
+    "qualityGateName": "Sonar way",
+    "issuesBySoftwareQuality": {
+      "MAINTAINABILITY": 0,
+      "SECURITY": 0,
+      "RELIABILITY": 0
+    }
+  }
+]

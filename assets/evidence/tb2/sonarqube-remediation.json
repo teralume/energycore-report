@@ -1,0 +1,1506 @@
+{
+  "date": "2026-11-28",
+  "scannerEnvironment": "Local SonarQube Community Build",
+  "qualityGate": "Sonar way",
+  "profile": "Sonar way core",
+  "baselineCoverage": "No coverage report imported at baseline. The displayed zero is not measured test coverage.",
+  "gitflowTarget": "develop",
+  "components": {
+    "energycore-platform": {
+      "before": {
+        "repository": "energycore-platform",
+        "revision": "3f74d4780a34f96958c6fe4626400d44a9a9f918",
+        "serverVersion": "26.11.0.134175",
+        "task": {
+          "id": "909b4e91-1a01-45a2-b5ca-fccea8e0b4a2",
+          "analysisId": "f0990165-5747-45b4-a575-3eb681dcd269",
+          "status": "SUCCESS",
+          "executedAt": "2026-11-28T12:19:56-0500"
+        },
+        "scannerExitCode": 0,
+        "qualityGate": {
+          "status": "OK",
+          "conditions": [],
+          "ignoredConditions": false,
+          "caycStatus": "compliant"
+        },
+        "measures": [
+          {
+            "metric": "coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "duplicated_lines_density",
+            "value": "0.0",
+            "bestValue": true
+          },
+          {
+            "metric": "ncloc",
+            "value": "15460"
+          },
+          {
+            "metric": "files",
+            "value": "593"
+          }
+        ],
+        "openIssues": 5,
+        "issues": [
+          {
+            "id": "381c62ac-88a2-42d7-9439-eb781289fc04",
+            "rule": "java:S2077",
+            "file": "src/main/java/com/teralume/energycore/devicecontrol/infrastructure/persistence/jpa/DeviceControlSchemaRepairService.java",
+            "line": 56,
+            "message": "Make sure using a dynamically formatted SQL query is safe here.",
+            "impacts": [
+              {
+                "softwareQuality": "SECURITY",
+                "severity": "MEDIUM"
+              },
+              {
+                "softwareQuality": "MAINTAINABILITY",
+                "severity": "LOW"
+              }
+            ]
+          },
+          {
+            "id": "1201a16a-fa90-409b-b7a4-203718d6892c",
+            "rule": "java:S8700",
+            "file": "src/main/java/com/teralume/energycore/energymonitoring/application/services/EnergyReadingRecorderService.java",
+            "line": 86,
+            "message": "Convert these arguments to time zone-aware types before computing a duration between them.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "543c0746-0ff5-4d6e-95c2-a96463e35ca0",
+            "rule": "java:S8700",
+            "file": "src/main/java/com/teralume/energycore/energymonitoring/application/services/EnergyReadingRecorderService.java",
+            "line": 139,
+            "message": "Convert these arguments to time zone-aware types before computing a duration between them.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "e3c4e998-4dcc-4eee-a35f-4bb098f7b740",
+            "rule": "java:S8786",
+            "file": "src/main/java/com/teralume/energycore/shared/infrastructure/persistence/jpa/strategy/SnakeCasePhysicalNamingStrategy.java",
+            "line": 45,
+            "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "d6c00e37-4768-4815-8bd2-28e488202a46",
+            "rule": "java:S4502",
+            "file": "src/main/java/com/teralume/energycore/shared/infrastructure/security/SecurityConfig.java",
+            "line": 26,
+            "message": "Make sure disabling Spring Security's CSRF protection is safe here.",
+            "impacts": [
+              {
+                "softwareQuality": "SECURITY",
+                "severity": "HIGH"
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "repository": "energycore-platform",
+        "revision": "54f8ae2fbbeb2bd766b370caee7e755adba0e579",
+        "serverVersion": "26.11.0.134175",
+        "task": {
+          "id": "b03a7f0f-e030-4925-be85-e55d446a05c3",
+          "analysisId": "4a3994cb-6f14-4af7-80c2-bd8cd061db60",
+          "status": "SUCCESS",
+          "executedAt": "2026-11-28T12:44:29-0500"
+        },
+        "scannerExitCode": 0,
+        "qualityGate": {
+          "status": "OK",
+          "conditions": [
+            {
+              "status": "OK",
+              "metricKey": "new_coverage",
+              "comparator": "LT",
+              "errorThreshold": "80",
+              "actualValue": "83.3"
+            },
+            {
+              "status": "OK",
+              "metricKey": "new_duplicated_lines_density",
+              "comparator": "GT",
+              "errorThreshold": "3",
+              "actualValue": "0.0"
+            },
+            {
+              "status": "OK",
+              "metricKey": "new_violations",
+              "comparator": "GT",
+              "errorThreshold": "0",
+              "actualValue": "0"
+            }
+          ],
+          "ignoredConditions": false,
+          "period": {
+            "mode": "PREVIOUS_VERSION",
+            "date": "2026-11-28T12:17:23-0500"
+          },
+          "caycStatus": "compliant"
+        },
+        "measures": [
+          {
+            "metric": "coverage",
+            "value": "51.4",
+            "bestValue": false
+          },
+          {
+            "metric": "duplicated_lines_density",
+            "value": "0.0",
+            "bestValue": true
+          },
+          {
+            "metric": "new_violations",
+            "period": {
+              "index": 1,
+              "value": "0",
+              "bestValue": true
+            }
+          },
+          {
+            "metric": "ncloc",
+            "value": "15521"
+          },
+          {
+            "metric": "new_coverage",
+            "period": {
+              "index": 1,
+              "value": "83.3",
+              "bestValue": false
+            }
+          },
+          {
+            "metric": "files",
+            "value": "594"
+          },
+          {
+            "metric": "new_duplicated_lines_density",
+            "period": {
+              "index": 1,
+              "value": "0.0",
+              "bestValue": true
+            }
+          }
+        ],
+        "openIssues": 0,
+        "issues": []
+      },
+      "github": {
+        "pullRequest": {
+          "baseRefName": "develop",
+          "headRefName": "feature/tb2-sonarqube-backend",
+          "headRefOid": "54f8ae2fbbeb2bd766b370caee7e755adba0e579",
+          "url": "https://github.com/teralume/energycore-platform/pull/1"
+        },
+        "verification": {
+          "conclusion": "success",
+          "databaseId": 46171910897,
+          "event": "pull_request",
+          "headSha": "54f8ae2fbbeb2bd766b370caee7e755adba0e579",
+          "status": "completed",
+          "url": "https://github.com/teralume/energycore-platform/actions/runs/46171910897"
+        },
+        "suites": {
+          "before": {
+            "passed": 88,
+            "failed": 0,
+            "run": "https://github.com/teralume/energycore-platform/actions/runs/46166048213"
+          },
+          "after": {
+            "passed": 96,
+            "failed": 0,
+            "run": "https://github.com/teralume/energycore-platform/actions/runs/46171910897"
+          }
+        }
+      },
+      "rules": [
+        {
+          "rule": "java:S2077",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "rule": "java:S4502",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "rule": "java:S8700",
+          "before": 2,
+          "after": 0
+        },
+        {
+          "rule": "java:S8786",
+          "before": 1,
+          "after": 0
+        }
+      ]
+    },
+    "energycore-webapp": {
+      "before": {
+        "repository": "energycore-webapp",
+        "revision": "dd4c9eb934c8d70b735b2478adf5f41c2b1a6c64",
+        "serverVersion": "26.11.0.134175",
+        "task": {
+          "id": "70678697-8fea-422f-93d4-7c49e1a92e62",
+          "analysisId": "589cc320-9fc4-4dff-bf0c-32f23fdc83ef",
+          "status": "SUCCESS",
+          "executedAt": "2026-11-28T12:19:06-0500"
+        },
+        "scannerExitCode": 0,
+        "qualityGate": {
+          "status": "OK",
+          "conditions": [],
+          "ignoredConditions": false,
+          "caycStatus": "compliant"
+        },
+        "measures": [
+          {
+            "metric": "coverage",
+            "value": "0.0",
+            "bestValue": false
+          },
+          {
+            "metric": "duplicated_lines_density",
+            "value": "1.6",
+            "bestValue": false
+          },
+          {
+            "metric": "ncloc",
+            "value": "42902"
+          },
+          {
+            "metric": "files",
+            "value": "488"
+          }
+        ],
+        "openIssues": 76,
+        "issues": [
+          {
+            "id": "8f23c0a2-3e59-4fbd-b712-0e7a5057a191",
+            "rule": "Web:S6840",
+            "file": "src/app/billing/presentation/components/payment-form/payment-form.component.html",
+            "line": 63,
+            "message": "DOM elements should use the \"autocomplete\" attribute correctly.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              },
+              {
+                "softwareQuality": "MAINTAINABILITY",
+                "severity": "LOW"
+              }
+            ]
+          },
+          {
+            "id": "7bb5fc9b-1be1-4179-bcf6-7f21a6058d3d",
+            "rule": "typescript:S6544",
+            "file": "src/app/billing/presentation/pages/billing-history/billing-history-page.component.ts",
+            "line": 39,
+            "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'OnInit'.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "62a81da6-7a48-4df5-ba80-edc482686beb",
+            "rule": "typescript:S6544",
+            "file": "src/app/billing/presentation/pages/plans/plans-page.component.ts",
+            "line": 40,
+            "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'OnInit'.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "21d45a49-f195-4a2d-bbc4-987301d0b8c4",
+            "rule": "typescript:S7651",
+            "file": "src/app/device-control/presentation/components/device-card/device-card.component.ts",
+            "line": 32,
+            "message": "Output bindings, including aliases, should not be named as standard DOM events",
+            "impacts": [
+              {
+                "softwareQuality": "MAINTAINABILITY",
+                "severity": "BLOCKER"
+              }
+            ]
+          },
+          {
+            "id": "2135ff29-30e8-4966-a71e-c50c61611c2c",
+            "rule": "typescript:S7651",
+            "file": "src/app/device-control/presentation/components/device-list/device-list.component.ts",
+            "line": 30,
+            "message": "Output bindings, including aliases, should not be named as standard DOM events",
+            "impacts": [
+              {
+                "softwareQuality": "MAINTAINABILITY",
+                "severity": "BLOCKER"
+              }
+            ]
+          },
+          {
+            "id": "fac32915-bca1-4f21-a2f7-d4c560b9a4e0",
+            "rule": "typescript:S7651",
+            "file": "src/app/device-control/presentation/components/routine-card/routine-card.component.ts",
+            "line": 35,
+            "message": "Output bindings, including aliases, should not be named as standard DOM events",
+            "impacts": [
+              {
+                "softwareQuality": "MAINTAINABILITY",
+                "severity": "BLOCKER"
+              }
+            ]
+          },
+          {
+            "id": "3d477f77-3b43-4a44-83f1-183d600a3d3b",
+            "rule": "typescript:S7651",
+            "file": "src/app/device-control/presentation/components/routine-list/routine-list.component.ts",
+            "line": 21,
+            "message": "Output bindings, including aliases, should not be named as standard DOM events",
+            "impacts": [
+              {
+                "softwareQuality": "MAINTAINABILITY",
+                "severity": "BLOCKER"
+              }
+            ]
+          },
+          {
+            "id": "02f4a217-3b49-407e-802e-a99a60a280de",
+            "rule": "typescript:S6544",
+            "file": "src/app/device-control/presentation/pages/device-groups/device-groups-page.component.ts",
+            "line": 75,
+            "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'OnInit'.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "fd14572e-6b58-4279-8351-cf786187cbcb",
+            "rule": "Web:S6853",
+            "file": "src/app/device-control/presentation/pages/devices/devices-page.component.html",
+            "line": 120,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "b400c056-910f-4087-b5eb-ea900ef1a125",
+            "rule": "Web:S6853",
+            "file": "src/app/device-control/presentation/pages/devices/devices-page.component.html",
+            "line": 130,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "154f7c2f-209e-43fa-8f36-2b5c241fb948",
+            "rule": "Web:S6853",
+            "file": "src/app/device-control/presentation/pages/devices/devices-page.component.html",
+            "line": 200,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "61635219-0075-42fa-8999-4ee5b7c79bbf",
+            "rule": "typescript:S6544",
+            "file": "src/app/device-control/presentation/pages/devices/devices-page.component.ts",
+            "line": 209,
+            "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'OnInit'.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "bff9c4ac-8149-41d5-aad5-ab6ba6bc2849",
+            "rule": "Web:S6853",
+            "file": "src/app/device-control/presentation/pages/operation-modes/operation-modes-page.component.html",
+            "line": 184,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "ea2f4493-7ce1-43bd-817b-5f5c7d24037c",
+            "rule": "Web:S6853",
+            "file": "src/app/device-control/presentation/pages/operation-modes/operation-modes-page.component.html",
+            "line": 194,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "30c31df2-c384-4f87-9f9c-889c805902bd",
+            "rule": "Web:S6853",
+            "file": "src/app/device-control/presentation/pages/operation-modes/operation-modes-page.component.html",
+            "line": 205,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "8285e40c-4442-4325-be7d-3ba634653d4f",
+            "rule": "Web:S6853",
+            "file": "src/app/device-control/presentation/pages/operation-modes/operation-modes-page.component.html",
+            "line": 228,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "2c3385ec-0fdf-45e5-b55f-f417ab220797",
+            "rule": "Web:S6853",
+            "file": "src/app/device-control/presentation/pages/operation-modes/operation-modes-page.component.html",
+            "line": 264,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "cabc7b74-541e-4513-8dbb-7f46b9dcda60",
+            "rule": "Web:S6853",
+            "file": "src/app/device-control/presentation/pages/operation-modes/operation-modes-page.component.html",
+            "line": 274,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "75c880fa-a88a-47f4-80f1-f98608b8a56d",
+            "rule": "Web:S6853",
+            "file": "src/app/device-control/presentation/pages/operation-modes/operation-modes-page.component.html",
+            "line": 289,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "41a4a93c-db30-4edc-911a-61e0aba60644",
+            "rule": "Web:S6853",
+            "file": "src/app/device-control/presentation/pages/operation-modes/operation-modes-page.component.html",
+            "line": 395,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "b2309d87-3950-44ad-a72b-33df6cc5dafe",
+            "rule": "Web:S6853",
+            "file": "src/app/device-control/presentation/pages/operation-modes/operation-modes-page.component.html",
+            "line": 405,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "f5c4750e-b0c2-4345-8471-17050d0630bb",
+            "rule": "typescript:S6544",
+            "file": "src/app/device-control/presentation/pages/operation-modes/operation-modes-page.component.ts",
+            "line": 156,
+            "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'OnInit'.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "516d6082-0c71-4f6c-b8b4-699c059b7df7",
+            "rule": "Web:S6853",
+            "file": "src/app/device-control/presentation/pages/routines/routines-page.component.html",
+            "line": 86,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "dd9ff333-b7e7-4615-b53f-3af7c325e41c",
+            "rule": "Web:S6853",
+            "file": "src/app/device-control/presentation/pages/routines/routines-page.component.html",
+            "line": 96,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "eca0b076-d826-4616-bd23-543a581a9405",
+            "rule": "Web:S6853",
+            "file": "src/app/device-control/presentation/pages/routines/routines-page.component.html",
+            "line": 106,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "c68d2858-1b22-4986-aa5c-d415d56704f7",
+            "rule": "Web:S6853",
+            "file": "src/app/device-control/presentation/pages/routines/routines-page.component.html",
+            "line": 116,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "8a14d787-0799-4ebb-9846-da38448a9a21",
+            "rule": "typescript:S6544",
+            "file": "src/app/device-control/presentation/pages/routines/routines-page.component.ts",
+            "line": 157,
+            "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'OnInit'.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "07343653-fd5f-496f-9f55-f021e5104b3d",
+            "rule": "typescript:S6959",
+            "file": "src/app/energy-monitoring/domain/services/energy-statistics.service.ts",
+            "line": 23,
+            "message": "Add an initial value to this \"reduce()\" call.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "889bbd24-5860-4a19-9c4b-394c7838309d",
+            "rule": "typescript:S7651",
+            "file": "src/app/energy-monitoring/presentation/components/energy-filter-form/energy-filter-form.component.ts",
+            "line": 17,
+            "message": "Output bindings, including aliases, should not be named as standard DOM events",
+            "impacts": [
+              {
+                "softwareQuality": "MAINTAINABILITY",
+                "severity": "BLOCKER"
+              }
+            ]
+          },
+          {
+            "id": "837cd25e-a8f8-4a0e-b3f7-f7c59c96a503",
+            "rule": "typescript:S6544",
+            "file": "src/app/energy-monitoring/presentation/pages/energy-dashboard/energy-dashboard-page.component.ts",
+            "line": 550,
+            "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'OnInit'.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "7ff08585-1419-4fd1-8aaa-4075453e7f0b",
+            "rule": "typescript:S6544",
+            "file": "src/app/energy-monitoring/presentation/pages/energy-history/energy-history-page.component.ts",
+            "line": 255,
+            "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'OnInit'.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "744ca1c1-e6c2-49d1-bcb6-5e1d9acc60f9",
+            "rule": "typescript:S8786",
+            "file": "src/app/energy-monitoring/presentation/pages/energy-history/energy-history-page.component.ts",
+            "line": 486,
+            "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "ef73e553-9d9f-4bf6-a775-a7a821b34e09",
+            "rule": "typescript:S8786",
+            "file": "src/app/iam/application/services/iam.facade.ts",
+            "line": 438,
+            "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "80640a96-961b-4b8f-9148-c0b7fbabc68c",
+            "rule": "Web:S6853",
+            "file": "src/app/iam/presentation/pages/access/access-page.component.html",
+            "line": 60,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "ffd352a8-4e95-4e5e-a206-b8c2ed72ee72",
+            "rule": "typescript:S6544",
+            "file": "src/app/iam/presentation/pages/access/access-page.component.ts",
+            "line": 25,
+            "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'OnInit'.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "61321341-7d42-4596-bc37-bcc8dbacf895",
+            "rule": "Web:S6853",
+            "file": "src/app/iam/presentation/pages/platform/platform-page.component.html",
+            "line": 24,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "47c6bab4-e220-4ead-b1a0-b67fabe94521",
+            "rule": "typescript:S7651",
+            "file": "src/app/notifications/presentation/components/alert-rule-card/alert-rule-card.component.ts",
+            "line": 17,
+            "message": "Output bindings, including aliases, should not be named as standard DOM events",
+            "impacts": [
+              {
+                "softwareQuality": "MAINTAINABILITY",
+                "severity": "BLOCKER"
+              }
+            ]
+          },
+          {
+            "id": "bb244fbf-5e72-4828-9a80-31b13c853e8d",
+            "rule": "Web:S6853",
+            "file": "src/app/notifications/presentation/components/notification-preference-form/notification-preference-form.component.html",
+            "line": 80,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "9d9e342b-2eb6-47a2-86ea-e9f72bb2d39f",
+            "rule": "Web:S6853",
+            "file": "src/app/notifications/presentation/components/notification-preference-form/notification-preference-form.component.html",
+            "line": 141,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "c7d86f2f-a2b1-415d-826d-c8110ed7e4d0",
+            "rule": "Web:S6853",
+            "file": "src/app/notifications/presentation/components/notification-preference-form/notification-preference-form.component.html",
+            "line": 215,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "fb874fa0-90a7-43c5-88c4-cb230df8c30c",
+            "rule": "Web:S6853",
+            "file": "src/app/notifications/presentation/pages/alert-rules/alert-rules-page.component.html",
+            "line": 64,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "070b7576-77d8-41ac-964b-8b097963112a",
+            "rule": "Web:S6853",
+            "file": "src/app/notifications/presentation/pages/alert-rules/alert-rules-page.component.html",
+            "line": 73,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "d5aced03-5985-436e-a39d-8a43f6faca7b",
+            "rule": "Web:S6853",
+            "file": "src/app/notifications/presentation/pages/alert-rules/alert-rules-page.component.html",
+            "line": 82,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "174d95ef-9271-464f-bdc3-35af2e4d3850",
+            "rule": "Web:S6853",
+            "file": "src/app/notifications/presentation/pages/alert-rules/alert-rules-page.component.html",
+            "line": 91,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "ea204b77-d64b-4fbf-8dc4-71381b4e71c7",
+            "rule": "Web:S6853",
+            "file": "src/app/notifications/presentation/pages/alert-rules/alert-rules-page.component.html",
+            "line": 100,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "74072553-7828-4c1f-86e6-f0165a7e7b49",
+            "rule": "typescript:S6544",
+            "file": "src/app/notifications/presentation/pages/alert-rules/alert-rules-page.component.ts",
+            "line": 108,
+            "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'OnInit'.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "4620bcc6-a568-4284-a805-73d13fb1408a",
+            "rule": "typescript:S6544",
+            "file": "src/app/notifications/presentation/pages/alerts/alerts-page.component.ts",
+            "line": 53,
+            "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'OnInit'.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "c6468e41-dbba-4555-b3ac-0703dce29ba5",
+            "rule": "typescript:S6544",
+            "file": "src/app/notifications/presentation/pages/notification-preferences/notification-preferences-page.component.ts",
+            "line": 35,
+            "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'OnInit'.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "4955da8a-984c-42c2-9ec7-529e7a50771e",
+            "rule": "typescript:S6959",
+            "file": "src/app/reporting/domain/services/report-summary.service.ts",
+            "line": 23,
+            "message": "Add an initial value to this \"reduce()\" call.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "e2ff0e22-187f-4854-862d-ee2a2fb17f6e",
+            "rule": "typescript:S8786",
+            "file": "src/app/reporting/presentation/components/report-card/report-card.component.ts",
+            "line": 45,
+            "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "3fa55bc6-1db0-4a72-b5ca-73c6a959a2ce",
+            "rule": "typescript:S8786",
+            "file": "src/app/reporting/presentation/components/report-card/report-card.component.ts",
+            "line": 46,
+            "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "4518b24e-dfb0-45c6-963c-040672500125",
+            "rule": "typescript:S6544",
+            "file": "src/app/reporting/presentation/pages/energy-goals/energy-goals-page.component.ts",
+            "line": 103,
+            "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'OnInit'.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "1060dceb-94fe-4e77-aa22-2072c5367a9a",
+            "rule": "Web:InputWithoutLabelCheck",
+            "file": "src/app/reporting/presentation/pages/reports/reports-page.component.html",
+            "line": 49,
+            "message": "Add an \"id\" attribute to this input field and associate it with a label.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "42a307c9-9293-4d36-bceb-ab5a854095cc",
+            "rule": "typescript:S6544",
+            "file": "src/app/reporting/presentation/pages/reports/reports-page.component.ts",
+            "line": 120,
+            "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'OnInit'.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "df463a33-e46f-4342-bead-20d072a0cc43",
+            "rule": "Web:S6853",
+            "file": "src/app/service-management/presentation/pages/maintenance-tickets/maintenance-tickets-page.component.html",
+            "line": 95,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "7d412deb-9f95-4235-a615-a1b37e0de5d2",
+            "rule": "Web:S6853",
+            "file": "src/app/service-management/presentation/pages/maintenance-tickets/maintenance-tickets-page.component.html",
+            "line": 105,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "1f4e904d-2b9f-4561-8ed8-5eed35d2c6d3",
+            "rule": "typescript:S6544",
+            "file": "src/app/service-management/presentation/pages/maintenance-tickets/maintenance-tickets-page.component.ts",
+            "line": 96,
+            "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'OnInit'.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "41a83618-603b-434f-9cc7-aecddb4d04c7",
+            "rule": "Web:S6853",
+            "file": "src/app/service-management/presentation/pages/support-tickets/support-tickets-page.component.html",
+            "line": 105,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "cd2af4d6-95a8-4243-a545-ba4f42dc78a9",
+            "rule": "typescript:S6544",
+            "file": "src/app/service-management/presentation/pages/support-tickets/support-tickets-page.component.ts",
+            "line": 65,
+            "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'OnInit'.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "f3f948b4-1b7b-4504-b24b-2805823de78f",
+            "rule": "typescript:S7059",
+            "file": "src/app/shared/application/services/ui-preferences.service.ts",
+            "line": 48,
+            "message": "Refactor this asynchronous operation outside of the constructor.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "HIGH"
+              },
+              {
+                "softwareQuality": "MAINTAINABILITY",
+                "severity": "HIGH"
+              }
+            ]
+          },
+          {
+            "id": "f40d9201-00eb-4831-9e47-2a1be1af8382",
+            "rule": "typescript:S9383",
+            "file": "src/app/shared/presentation/components/app-layout/app-layout.component.ts",
+            "line": 122,
+            "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "fb752da0-f6df-43ec-a7ab-059221e7a15e",
+            "rule": "Web:S6845",
+            "file": "src/app/shared/presentation/components/draggable-bar-carousel/draggable-bar-carousel.component.html",
+            "line": 43,
+            "message": "\"tabindex\" should only be declared on interactive elements.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              },
+              {
+                "softwareQuality": "MAINTAINABILITY",
+                "severity": "LOW"
+              }
+            ]
+          },
+          {
+            "id": "e487e84f-3989-4500-bc58-a6d819c417fb",
+            "rule": "typescript:S6544",
+            "file": "src/app/shared/presentation/pages/home/home-page.component.ts",
+            "line": 372,
+            "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'OnInit'.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "20265ba4-2831-4356-98cf-5d105bf707c8",
+            "rule": "Web:S6853",
+            "file": "src/app/workplace/presentation/pages/device-assignments/device-assignments-page.component.html",
+            "line": 51,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "6a783e56-8574-4581-8141-77eb5a9b9a81",
+            "rule": "Web:S6853",
+            "file": "src/app/workplace/presentation/pages/device-assignments/device-assignments-page.component.html",
+            "line": 61,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "9fdc026a-ee09-4bac-ac4b-dbd4a37cbd6d",
+            "rule": "typescript:S6544",
+            "file": "src/app/workplace/presentation/pages/device-assignments/device-assignments-page.component.ts",
+            "line": 53,
+            "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'OnInit'.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "19491f82-ef0a-4018-ac22-49d6102ecda1",
+            "rule": "Web:S6853",
+            "file": "src/app/workplace/presentation/pages/locations/locations-page.component.html",
+            "line": 98,
+            "message": "A form label must be associated with a control and have accessible text.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "3050051c-07e8-4fba-be99-154880f11e75",
+            "rule": "typescript:S6544",
+            "file": "src/app/workplace/presentation/pages/locations/locations-page.component.ts",
+            "line": 89,
+            "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'OnInit'.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "18b60446-fcda-4e1c-8cf7-7594658d64ae",
+            "rule": "typescript:S6544",
+            "file": "src/app/workplace/presentation/pages/rooms/rooms-page.component.ts",
+            "line": 49,
+            "message": "Promise-returning method provided where a void return was expected by extended/implemented type 'OnInit'.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "88beeee8-2dc8-436f-beb7-b99f7ba81cd9",
+            "rule": "Web:S5254",
+            "file": "src/main/docs/templates/index.html",
+            "line": 2,
+            "message": "Add \"lang\" and/or \"xml:lang\" attributes to the \"<html>\" or \"<body>\" element",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          },
+          {
+            "id": "cbb16ef1-752a-4ad7-82b0-b40ec7525131",
+            "rule": "Web:S6848",
+            "file": "src/main/docs/templates/index.html",
+            "line": 14,
+            "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              },
+              {
+                "softwareQuality": "MAINTAINABILITY",
+                "severity": "LOW"
+              }
+            ]
+          },
+          {
+            "id": "8b2a01e5-1c03-4e12-aece-dec3e3f7f4f8",
+            "rule": "Web:S6848",
+            "file": "src/main/docs/templates/index.html",
+            "line": 15,
+            "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              },
+              {
+                "softwareQuality": "MAINTAINABILITY",
+                "severity": "LOW"
+              }
+            ]
+          },
+          {
+            "id": "ba09c159-6c27-4637-bcb5-fc973b46371c",
+            "rule": "Web:S6848",
+            "file": "src/main/docs/templates/index.html",
+            "line": 16,
+            "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              },
+              {
+                "softwareQuality": "MAINTAINABILITY",
+                "severity": "LOW"
+              }
+            ]
+          },
+          {
+            "id": "abdb27f2-48df-4b55-ab07-06ce54e8f415",
+            "rule": "Web:S6848",
+            "file": "src/main/docs/templates/index.html",
+            "line": 17,
+            "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              },
+              {
+                "softwareQuality": "MAINTAINABILITY",
+                "severity": "LOW"
+              }
+            ]
+          },
+          {
+            "id": "3dc44f65-d05f-44c3-a114-95dd7681d65c",
+            "rule": "Web:S6848",
+            "file": "src/main/docs/templates/index.html",
+            "line": 18,
+            "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              },
+              {
+                "softwareQuality": "MAINTAINABILITY",
+                "severity": "LOW"
+              }
+            ]
+          },
+          {
+            "id": "4668f570-bdf1-4909-b600-40ba4a8b6231",
+            "rule": "Web:InputWithoutLabelCheck",
+            "file": "src/main/docs/templates/index.html",
+            "line": 126,
+            "message": "Associate a valid label to this input field.",
+            "impacts": [
+              {
+                "softwareQuality": "RELIABILITY",
+                "severity": "MEDIUM"
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "repository": "energycore-webapp",
+        "revision": "3a880294ce1635de5b96e6112782c4d2c72fc493",
+        "serverVersion": "26.11.0.134175",
+        "task": {
+          "id": "4fbbab20-3259-461a-87b9-a7952f20e349",
+          "analysisId": "bcf914b4-c378-429d-abe4-1b681fd83a19",
+          "status": "SUCCESS",
+          "executedAt": "2026-11-28T12:45:09-0500"
+        },
+        "scannerExitCode": 0,
+        "qualityGate": {
+          "status": "OK",
+          "conditions": [
+            {
+              "status": "OK",
+              "metricKey": "new_coverage",
+              "comparator": "LT",
+              "errorThreshold": "80",
+              "actualValue": "85.4"
+            },
+            {
+              "status": "OK",
+              "metricKey": "new_duplicated_lines_density",
+              "comparator": "GT",
+              "errorThreshold": "3",
+              "actualValue": "0.0"
+            },
+            {
+              "status": "OK",
+              "metricKey": "new_violations",
+              "comparator": "GT",
+              "errorThreshold": "0",
+              "actualValue": "0"
+            }
+          ],
+          "ignoredConditions": false,
+          "period": {
+            "mode": "PREVIOUS_VERSION",
+            "date": "2026-11-28T12:16:36-0500"
+          },
+          "caycStatus": "compliant"
+        },
+        "measures": [
+          {
+            "metric": "coverage",
+            "value": "20.2",
+            "bestValue": false
+          },
+          {
+            "metric": "duplicated_lines_density",
+            "value": "1.6",
+            "bestValue": false
+          },
+          {
+            "metric": "new_violations",
+            "period": {
+              "index": 1,
+              "value": "0",
+              "bestValue": true
+            }
+          },
+          {
+            "metric": "ncloc",
+            "value": "42994"
+          },
+          {
+            "metric": "new_coverage",
+            "period": {
+              "index": 1,
+              "value": "85.4",
+              "bestValue": false
+            }
+          },
+          {
+            "metric": "files",
+            "value": "488"
+          },
+          {
+            "metric": "new_duplicated_lines_density",
+            "period": {
+              "index": 1,
+              "value": "0.0",
+              "bestValue": true
+            }
+          }
+        ],
+        "openIssues": 0,
+        "issues": []
+      },
+      "github": {
+        "pullRequest": {
+          "baseRefName": "develop",
+          "headRefName": "feature/tb2-sonarqube-webapp",
+          "headRefOid": "3a880294ce1635de5b96e6112782c4d2c72fc493",
+          "url": "https://github.com/teralume/energycore-webapp/pull/1"
+        },
+        "verification": {
+          "conclusion": "success",
+          "databaseId": 46171947266,
+          "event": "pull_request",
+          "headSha": "3a880294ce1635de5b96e6112782c4d2c72fc493",
+          "status": "completed",
+          "url": "https://github.com/teralume/energycore-webapp/actions/runs/46171947266"
+        },
+        "suites": {
+          "before": {
+            "passed": 5,
+            "failed": 0,
+            "run": "https://github.com/teralume/energycore-webapp/actions/runs/37321265630"
+          },
+          "after": {
+            "passed": 43,
+            "failed": 0,
+            "run": "https://github.com/teralume/energycore-webapp/actions/runs/46171947266"
+          }
+        }
+      },
+      "rules": [
+        {
+          "rule": "Web:InputWithoutLabelCheck",
+          "before": 2,
+          "after": 0
+        },
+        {
+          "rule": "Web:S5254",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "rule": "Web:S6840",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "rule": "Web:S6845",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "rule": "Web:S6848",
+          "before": 5,
+          "after": 0
+        },
+        {
+          "rule": "Web:S6853",
+          "before": 32,
+          "after": 0
+        },
+        {
+          "rule": "typescript:S6544",
+          "before": 20,
+          "after": 0
+        },
+        {
+          "rule": "typescript:S6959",
+          "before": 2,
+          "after": 0
+        },
+        {
+          "rule": "typescript:S7059",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "rule": "typescript:S7651",
+          "before": 6,
+          "after": 0
+        },
+        {
+          "rule": "typescript:S8786",
+          "before": 4,
+          "after": 0
+        },
+        {
+          "rule": "typescript:S9383",
+          "before": 1,
+          "after": 0
+        }
+      ]
+    }
+  },
+  "postgresqlSmoke": "PostgreSQL 18: missing table, legacy constraint, idempotency, preserved checks and schema isolation passed"
+}

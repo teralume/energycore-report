@@ -1,0 +1,21 @@
+{
+  "testedAt": "2026-11-29T20:10:29.079Z",
+  "landing": "https://teralume.github.io/energycore-website/",
+  "agreement": "https://github.com/teralume/energycore-report#acuerdo-de-servicio-saas",
+  "planExplanation": "Precios mensuales en soles. Cada botón abre el inicio de sesión. Elige tu plan dentro de la aplicación.",
+  "plans": [
+    {
+      "name": "STARTER",
+      "destination": "https://university-energycorp.web.app/iam/login"
+    },
+    {
+      "name": "PROFESSIONAL",
+      "destination": "https://university-energycorp.web.app/iam/login"
+    },
+    {
+      "name": "ENTERPRISE",
+      "destination": "https://university-energycorp.web.app/iam/login"
+    }
+  ],
+  "accountActions": 0
+}

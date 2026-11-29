@@ -14,7 +14,9 @@
 **Profesor**<br>
 **Alex Humberto Sánchez Ponce**
 
-# Informe de Avance 2
+# Informe del Proyecto Final
+
+**TB2 · Versión de trabajo para el Release Review**
 
 **Startup: Teralume**<br>
 **Producto: EnergyCore**
@@ -56,16 +58,25 @@
 | AV2.7 | 09/11/2026 | Loa Rojas, Jean Franck | Incorporación de la auditoría realizada a AutoService, con información de ShiftTech, cronograma real, cinco hallazgos y capturas. Actualización del estado de la auditoría de retorno y del Performance de AV2. |
 | AV2.8 | 09/11/2026 | Loa Rojas, Jean Franck | Ejecución observada desde IntelliJ IDEA de los cinco tests del dashboard y de la suite Maven de 88 pruebas. Se incorporan capturas del código y de los resultados, con versión, entorno y registro de Surefire. |
 | AV2.9 | 09/11/2026 | Loa Rojas, Jean Franck | Incorporación del Markdown de auditoría recibido de ShiftTech y respuesta a sus seis observaciones. Se conserva el archivo original y se prepara en Markdown la auditoría de AutoService con sus ocho imágenes. |
+| TB2.1 | 28/11/2026 | Equipo Teralume · edición asistida | Versión de trabajo para la final. Análisis SonarQube del backend, la webapp y la landing, capturas de integración, entrega y despliegue, y reformulación de las cinco hipótesis con su criterio de decisión. |
+| TB2.2 | 28/11/2026 | Equipo Teralume · edición asistida | Correcciones del backend y la webapp. Comparación de incidencias, cobertura y pruebas sobre las revisiones verificadas en GitFlow. |
+| TB2.3 | 29/11/2026 | Equipo Teralume · edición asistida | Trazabilidad del ciclo To-Be, interpretación del corte, pauta de revisión y decisiones de pre lanzamiento. |
+| TB2.4 | 29/11/2026 | Equipo Teralume | Aportes y conclusiones individuales de los dos criterios ABET de TB2. Enlaces al informe de participación calificado. |
+| TB2.5 | 29/11/2026 | Equipo Teralume | Verificación de las seis correcciones de ShiftTech, ensayo técnico EC-01, release 4.0.0 y demostración narrada del producto. |
 
 <div style="page-break-after: always;"></div>
 
-## Alcance de Avance 2
+## Alcance de TB2 y antecedentes de Avance 2
+
+En el cierre de TB2 se publicaron la API y la webapp 4.0.0. Teralume volvió a comprobar las seis observaciones de ShiftTech (§6.4.2.4) y ejecutó 14 recorridos automáticos sobre las dos condiciones del experimento EC-01 (§8.4.1). Las hipótesis de uso requieren observaciones de participantes. [Descargar las evidencias y el ensayo reproducible](output/zip/upc-pre-202610-1asi0732-9100-teralume-artifacts-tb2.zip).
+
+Esta versión para TB2 parte del [informe de AV2 entregado](output/pdf/upc-pre-202610-1asi0732-9100-teralume-report-av2.pdf). La revisión incorpora el análisis estático de tres componentes (§6.2.1.2), la evidencia de ejecución de los pipelines (§§7.1–7.3) y las hipótesis del experimento (§8.2.1). Las secciones 8.3.3 a 8.6 incorporan la evidencia disponible para el cuarto hito. Se conservan a continuación los antecedentes de AV2.
 
 El documento conserva los capítulos previos como antecedentes corregidos del proyecto acumulativo. El incremento de AV2 sigue la estructura enumerada del tercer hito del Enunciado, páginas 42-43: capítulo VI (6.1-6.4), capítulo VII (7.1-7.4) y capítulo VIII desde 8.1 hasta **8.3.2 To-Be Product Backlog**, además del registro de versiones, Student Outcome, avance de conclusiones, bibliografía y anexos.
 
-La [rúbrica vigente de S12 AV2](https://aulavirtual.upc.edu.pe/ultra/courses/_554468_1/assessment/_74454492_1/overview?courseId=_554468_1), consultada el 03/11/2026, exige también To-Be Sprint Backlogs y un benchmark de alternativas DevOps. Se incorpora la planificación de esos sprints en 8.3.2, con tareas de ingeniería de 4 a 8 horas estimadas. La entrega vence el 09/11/2026 a las 09:00 (UTC-5). La planificación no acredita implementación, ejecución del experimento ni resultados de TB2.
+La [rúbrica vigente de S12 AV2](https://aulavirtual.upc.edu.pe/ultra/courses/_554468_1/assessment/_74454492_1/overview?courseId=_554468_1), consultada el 03/11/2026, exige también To-Be Sprint Backlogs y un benchmark de alternativas DevOps. Se incorpora la planificación de esos sprints en 8.3.2, con tareas de ingeniería de 4 a 8 horas estimadas. El plazo de AV2 venció el 09/11/2026 a las 09:00 (UTC-5). La planificación no acredita implementación, ejecución del experimento ni resultados de TB2.
 
-Las estimaciones, umbrales de calidad y tamaños de muestra de 8.1-8.2 son propuestas de diseño. No constituyen resultados observados, participantes reclutados ni validación ejecutada. Para acompañar este informe se entrega la exposición grabada en AV1. La presentación editable y su PDF incluyen las correcciones de AV2.
+Las estimaciones, umbrales de calidad y tamaños de muestra de 8.1-8.2 son propuestas de diseño. No constituyen resultados observados, participantes reclutados ni validación ejecutada. AV2 se acompañó con la exposición grabada en AV1 y la presentación corregida para ese hito.
 
 ## Project Report Collaboration Insights
 
@@ -82,6 +93,7 @@ Accesos al producto. [Landing publicada](https://teralume.github.io/energycore-w
 | AV1 | A partir de una base académica previa, Teralume integró la landing, el cliente web, Flutter y la API de EnergyCore en repositorios propios. El capítulo II conserva la entrevista de descubrimiento de esta etapa. |
 | TB1 | El parcial incorporó el modelo relacional visible, la reestimación de historias con un máximo de 5 SP y las suites de pruebas. El cuadro Student Outcome identifica los aportes registrados para este hito. |
 | AV2 | Los capítulos VI y VII presentan las ejecuciones y su alcance. El capítulo VIII diseña el experimento y termina en el backlog de 8.3.2 con la planificación de sprints exigida por la rúbrica. |
+| TB2 | La verificación técnica y el diseño de la comparación se presentan en el [Keynote](output/keynote/upc-pre-202610-1asi0732-9100-teralume-keynote-tb2.pdf). El Team Leader calificó a los cinco integrantes con 20 y registró «Cumplió a tiempo» en el Performance de TB2 ([PDF](https://github.com/teralume/energycore-report/blob/6215e6322d0814eb2634208b2d23d358f36374fb/output/pdf/upc-pre-202610-1asi0732-9100-teralume-performance-tb2.pdf) · [Word](https://github.com/teralume/energycore-report/blob/6215e6322d0814eb2634208b2d23d358f36374fb/output/docx/upc-pre-202610-1asi0732-9100-teralume-performance-tb2.docx)). |
 
 <div style="page-break-after: always;"></div>
 
@@ -248,6 +260,24 @@ Accesos al producto. [Landing publicada](https://teralume.github.io/energycore-w
     - [8.3.1 To Be User Stories](#831-to-be-user-stories)
     - [8.3.2 To Be Product Backlog](#832-to-be-product-backlog)
       - [To-Be Sprint Backlog: planificación exigida por la rúbrica AV2](#to-be-sprint-backlog-planificación-exigida-por-la-rúbrica-av2)
+    - [8.3.3 Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle](#833-pipeline-supported-experiment-driven-to-be-software-platform-lifecycle)
+      - [8.3.3.1 To-Be Sprint Backlogs](#8331-to-be-sprint-backlogs)
+      - [8.3.3.2 Implemented To-Be Landing Page Evidence](#8332-implemented-to-be-landing-page-evidence)
+      - [8.3.3.3 Implemented To-Be Frontend-Web Application Evidence](#8333-implemented-to-be-frontend-web-application-evidence)
+      - [8.3.3.4 Implemented To-Be Native-Mobile Application Evidence](#8334-implemented-to-be-native-mobile-application-evidence)
+      - [8.3.3.5 Implemented To-Be RESTful API and/or Serverless Backend Evidence](#8335-implemented-to-be-restful-api-andor-serverless-backend-evidence)
+      - [8.3.3.6 Team Collaboration Insights](#8336-team-collaboration-insights)
+    - [8.3.4 To-Be Validation Interviews](#834-to-be-validation-interviews)
+      - [8.3.4.1 Diseño de entrevistas](#8341-diseño-de-entrevistas)
+      - [8.3.4.2 Registro de entrevistas](#8342-registro-de-entrevistas)
+    - [8.4 Experiment Aftermath & Analysis](#84-experiment-aftermath--analysis)
+      - [8.4.1 Analysis and Interpretation of Results](#841-analysis-and-interpretation-of-results)
+      - [8.4.2 Re-scored and Re-prioritized Question Backlog](#842-re-scored-and-re-prioritized-question-backlog)
+    - [8.5 Continuous Learning](#85-continuous-learning)
+      - [8.5.1 Shareback Session Artifacts: Learning Workflow](#851-shareback-session-artifacts-learning-workflow)
+    - [8.6 To-Be Software Platform Pre-launch](#86-to-be-software-platform-pre-launch)
+      - [8.6.1 About-the-Product Intro Video](#861-about-the-product-intro-video)
+      - [8.6.2 Resumen usando GEES Framework · Matriz de evaluación ética y de impacto](#862-resumen-usando-gees-framework--matriz-de-evaluación-ética-y-de-impacto)
 - [Conclusiones](#conclusiones)
   - [Conclusiones y recomendaciones](#conclusiones-y-recomendaciones)
 - [Bibliografía](#bibliografía)
@@ -264,20 +294,16 @@ Accesos al producto. [Landing publicada](https://teralume.github.io/energycore-w
 
 ## Student Outcome
 
-El curso contribuye al cumplimiento del Student Outcome ABET:
+**ABET EAC Student Outcome 4.** La capacidad de reconocer responsabilidades éticas y profesionales en situaciones de ingeniería y hacer juicios informados, que deben considerar el impacto de las soluciones de ingeniería en contextos globales, económicos, ambientales y sociales.
 
-**ABET EAC Student Outcome 4**
-
-**Criterio:** La capacidad de reconocer responsabilidades éticas y profesionales en situaciones de ingeniería y hacer juicios informados, que deben considerar el impacto de las soluciones de ingeniería en contextos globales, económicos, ambientales y sociales.
-
-El cuadro reúne las acciones registradas por integrante en cada entrega. El informe AV1 contiene las reflexiones individuales. Para TB1, el informe conserva las conclusiones del equipo y el Performance identifica las responsabilidades de cada participante. El Team Leader confirmó la participación en AV2.
+El cuadro reúne las cuatro entregas. En TB2, cada integrante relaciona la responsabilidad evaluada en el Performance con una decisión de ingeniería.
 
 | Criterio específico | Acciones realizadas | Conclusiones |
 |:--|:--|:--|
-| **4.c.1 Reconoce responsabilidad ética y profesional en situaciones de ingeniería de software** | **Loa Rojas, Jean Franck · U20241E406**<br>**AV1:** Documentó la reutilización autorizada del proyecto de origen y la adaptación de EnergyCore en repositorios propios.<br>**TB1:** Integró al informe las evidencias de PostgreSQL, pruebas y despliegue, y actualizó la presentación.<br>**AV2:** Coordinó el informe y documentó el fallo y la recuperación del servicio con sus resultados de CI y monitoreo (§6.1 y §7.4).<br><br>**Santiago Atanacio, Jairo Mathias · U202418755**<br>**AV1:** Documentó su reflexión sobre privacidad, manejo de errores y límites de las verificaciones.<br>**TB1:** Su ficha de participación recogió su perfil actualizado y la entrevista de needfinding ya documentada en AV1.<br>**AV2:** Apoyó la revisión del guion de validación para evitar preguntas inducidas y explicar el consentimiento y el uso académico de la información.<br><br>**Rivera Rupay, Fabricio Jose · U202423883**<br>**AV1:** Apoyó la revisión de los materiales para que las capacidades descritas correspondieran a la evidencia disponible.<br>**TB1:** Revisó los artefactos de diseño y corrigió atribuciones de autoría en Student Outcome. [Cambio documentado](https://github.com/teralume/energycore-report/commit/1b96857).<br>**AV2:** Revisó la coherencia entre el modelo de datos y el plan de seguimiento experimental, identificando las capacidades To-Be.<br><br>**Revilla Quispe, Renzo Zamir · U201717085**<br>**AV1:** Contrastó el alcance descrito con los artefactos de diseño y la evidencia de implementación.<br>**TB1:** Revisó la consistencia entre el producto implementado, las evidencias y el contenido de la exposición.<br>**AV2:** Ayudó a organizar la información de despliegue, pruebas y recuperación para explicar las condiciones de operación.<br><br>**Huerta Cardenas, Brayan Benjamin · U20241E550**<br>**AV1:** Apoyó la identificación de los autores y la presentación de la evidencia del equipo.<br>**TB1:** Apoyó la identificación y fotografía del equipo y revisó el material acumulativo de entrega.<br>**AV2:** Revisó los textos de los recorridos del producto para que las tareas y los estados de la interfaz fueran comprensibles. | **AV1:** Identificar la procedencia de componentes y datos permite reconocer la autoría y explicar qué se verificó.<br><br>**TB1:** La exposición y los diagramas deben corresponder al producto implementado y a la evidencia presentada.<br><br>**AV2:** Conservar el fallo de CI y la posterior recuperación permite explicar el alcance real de las comprobaciones. El guion documenta el consentimiento antes de las sesiones de validación. |
-| **4.c.2 Emite juicios informados considerando el impacto de las soluciones de ingeniería de software en contextos globales, económicos, ambientales y sociales** | **Loa Rojas, Jean Franck · U20241E406**<br>**AV1:** Relacionó el uso de una API común en web y móvil con la comprensión del consumo, los costes y las metas.<br>**TB1:** Refinó las estimaciones del backlog y corrigió las historias que superaban cinco puntos para orientar la planificación del esfuerzo.<br>**AV2:** Comparó herramientas DevOps considerando acceso, operación y costes. [Benchmark](planning/devops-benchmark-av2.md).<br><br>**Santiago Atanacio, Jairo Mathias · U202418755**<br>**AV1:** Realizó la entrevista de needfinding al segmento de pequeños negocios registrada en §2.2.2.<br>**TB1:** El Performance recogió esa misma entrevista como antecedente sobre maquinaria, alertas y costes del negocio.<br>**AV2:** Revisó cómo el guion explica el consumo, la potencia y los costes al usuario de un hogar o pequeño negocio.<br><br>**Rivera Rupay, Fabricio Jose · U202423883**<br>**AV1:** Consideró cómo la presentación de costes y metas afecta la comprensión del consumo en hogares y negocios.<br>**TB1:** Desarrolló diagramas del modelo de datos y separó facturación y notificaciones para hacer legibles sus relaciones. [Diagrama revisado](https://github.com/teralume/energycore-report/commit/bcd40c8).<br>**AV2:** Apoyó la revisión de los datos que requiere el seguimiento experimental, su trazabilidad y la minimización de información personal.<br><br>**Revilla Quispe, Renzo Zamir · U201717085**<br>**AV1:** Consideró los costes del servicio, la conectividad y el control del usuario sobre las rutinas.<br>**TB1:** Contrastó las capacidades expuestas con las evidencias del producto para delimitar qué podía comunicarse al público.<br>**AV2:** Apoyó la explicación de cómo la capacidad del servicio y sus mecanismos de recuperación afectan la continuidad y el gasto.<br><br>**Huerta Cardenas, Brayan Benjamin · U20241E550**<br>**AV1:** Relacionó la claridad de la interfaz móvil con la interpretación de costes y alertas.<br>**TB1:** Revisó el material acumulativo en el que el equipo explicó el alcance y los efectos esperados del producto.<br>**AV2:** Aportó observaciones sobre accesibilidad y claridad de las unidades, mensajes y consecuencias de las acciones. | **AV1:** Comprender las unidades y conservar el control de las acciones ayuda al usuario a interpretar sus opciones de consumo.<br><br>**TB1:** El equipo consideró privacidad de la telemetría, accesibilidad, seguridad del control remoto y costes de operación.<br><br>**AV2:** Las decisiones de diseño deben preservar la privacidad y facilitar una interpretación clara. Para cuantificar beneficios económicos o ambientales se necesitan mediciones del consumo. |
+| **4.c.1 Reconoce responsabilidad ética y profesional en situaciones de ingeniería de software** | **Loa Rojas, Jean Franck · U20241E406**<br>**AV1:** Documentó la reutilización autorizada del proyecto de origen y la adaptación de EnergyCore en repositorios propios.<br>**TB1:** Integró al informe las evidencias de PostgreSQL, pruebas y despliegue, y actualizó la presentación.<br>**AV2:** Coordinó el informe y documentó el fallo y la recuperación del servicio con sus resultados de CI y monitoreo (§6.1 y §7.4).<br>**TB2:** Relacionó las cifras de CI y SonarQube con los PR de las versiones evaluadas.<br><br>**Santiago Atanacio, Jairo Mathias · U202418755**<br>**AV1:** Documentó su reflexión sobre privacidad, manejo de errores y límites de las verificaciones.<br>**TB1:** Su ficha de participación recogió su perfil actualizado y la entrevista de needfinding ya documentada en AV1.<br>**AV2:** Apoyó la revisión del guion de validación para evitar preguntas inducidas y explicar el consentimiento y el uso académico de la información.<br>**TB2:** Revisó el consentimiento y la ficha de tareas del guion de validación.<br><br>**Rivera Rupay, Fabricio Jose · U202423883**<br>**AV1:** Apoyó la revisión de los materiales para que las capacidades descritas correspondieran a la evidencia disponible.<br>**TB1:** Revisó los artefactos de diseño y corrigió atribuciones de autoría en Student Outcome. [Cambio documentado](https://github.com/teralume/energycore-report/commit/1b96857).<br>**AV2:** Revisó la coherencia entre el modelo de datos y el plan de seguimiento experimental, identificando las capacidades To-Be.<br>**TB2:** Contrastó las métricas del informe con sus fuentes y revisó los campos de la traza experimental.<br><br>**Revilla Quispe, Renzo Zamir · U201717085**<br>**AV1:** Contrastó el alcance descrito con los artefactos de diseño y la evidencia de implementación.<br>**TB1:** Revisó la consistencia entre el producto implementado, las evidencias y el contenido de la exposición.<br>**AV2:** Ayudó a organizar la información de despliegue, pruebas y recuperación para explicar las condiciones de operación.<br>**TB2:** Se encargó de identificar el enlace, la fecha, la plataforma y la tarea de las grabaciones disponibles.<br><br>**Huerta Cardenas, Brayan Benjamin · U20241E550**<br>**AV1:** Apoyó la identificación de los autores y la presentación de la evidencia del equipo.<br>**TB1:** Apoyó la identificación y fotografía del equipo y revisó el material acumulativo de entrega.<br>**AV2:** Revisó los textos de los recorridos del producto para que las tareas y los estados de la interfaz fueran comprensibles.<br>**TB2:** Revisó las etiquetas y la navegación por teclado de la webapp. | **AV1:** Identificar la procedencia de componentes y datos permite reconocer la autoría y explicar qué se verificó.<br><br>**TB1:** La exposición y los diagramas deben corresponder al producto implementado y a la evidencia presentada.<br><br>**AV2:** Conservar el fallo de CI y la posterior recuperación permite explicar el alcance real de las comprobaciones. El guion documenta el consentimiento antes de las sesiones de validación.<br><br>**TB2:**<br>**Jean.** Una cifra de pruebas necesita la revisión de código que la produjo.<br>**Jairo.** Cada persona debe saber qué se registra y poder retirar su consentimiento.<br>**Fabricio.** Una medida pierde su significado si se desconoce su origen.<br>**Renzo.** Clasificar una sesión exige poder localizarla y reconocer la tarea.<br>**Brayan.** Un control debe poder reconocerse y operarse con el teclado. |
+| **4.c.2 Emite juicios informados considerando el impacto de las soluciones de ingeniería de software en contextos globales, económicos, ambientales y sociales** | **Loa Rojas, Jean Franck · U20241E406**<br>**AV1:** Relacionó el uso de una API común en web y móvil con la comprensión del consumo, los costes y las metas.<br>**TB1:** Refinó las estimaciones del backlog y corrigió las historias que superaban cinco puntos para orientar la planificación del esfuerzo.<br>**AV2:** Comparó herramientas DevOps considerando acceso, operación y costes. [Benchmark](planning/devops-benchmark-av2.md).<br>**TB2:** Distinguió los resultados técnicos de la candidata de las mediciones necesarias para estimar ahorro (§8.4).<br><br>**Santiago Atanacio, Jairo Mathias · U202418755**<br>**AV1:** Realizó la entrevista de needfinding al segmento de pequeños negocios registrada en §2.2.2.<br>**TB1:** El Performance recogió esa misma entrevista como antecedente sobre maquinaria, alertas y costes del negocio.<br>**AV2:** Revisó cómo el guion explica el consumo, la potencia y los costes al usuario de un hogar o pequeño negocio.<br>**TB2:** Contrastó la tarea descrita en el guion con los datos solicitados a cada participante.<br><br>**Rivera Rupay, Fabricio Jose · U202423883**<br>**AV1:** Consideró cómo la presentación de costes y metas afecta la comprensión del consumo en hogares y negocios.<br>**TB1:** Desarrolló diagramas del modelo de datos y separó facturación y notificaciones para hacer legibles sus relaciones. [Diagrama revisado](https://github.com/teralume/energycore-report/commit/bcd40c8).<br>**AV2:** Apoyó la revisión de los datos que requiere el seguimiento experimental, su trazabilidad y la minimización de información personal.<br>**TB2:** Revisó cómo distinguir plataforma, variante y desenlace al comparar observaciones.<br><br>**Revilla Quispe, Renzo Zamir · U201717085**<br>**AV1:** Consideró los costes del servicio, la conectividad y el control del usuario sobre las rutinas.<br>**TB1:** Contrastó las capacidades expuestas con las evidencias del producto para delimitar qué podía comunicarse al público.<br>**AV2:** Apoyó la explicación de cómo la capacidad del servicio y sus mecanismos de recuperación afectan la continuidad y el gasto.<br>**TB2:** Tomó la plataforma y la tarea como referencias para delimitar el alcance de cada grabación.<br><br>**Huerta Cardenas, Brayan Benjamin · U20241E550**<br>**AV1:** Relacionó la claridad de la interfaz móvil con la interpretación de costes y alertas.<br>**TB1:** Revisó el material acumulativo en el que el equipo explicó el alcance y los efectos esperados del producto.<br>**AV2:** Aportó observaciones sobre accesibilidad y claridad de las unidades, mensajes y consecuencias de las acciones.<br>**TB2:** Revisó las unidades que la webapp muestra al explicar el consumo. | **AV1:** Comprender las unidades y conservar el control de las acciones ayuda al usuario a interpretar sus opciones de consumo.<br><br>**TB1:** El equipo consideró privacidad de la telemetría, accesibilidad, seguridad del control remoto y costes de operación.<br><br>**AV2:** Las decisiones de diseño deben preservar la privacidad y facilitar una interpretación clara. Para cuantificar beneficios económicos o ambientales se necesitan mediciones del consumo.<br><br>**TB2:**<br>**Jean.** El ahorro requiere consumo y tarifa de períodos comparables.<br>**Jairo.** El contexto de un hogar y el de un negocio dan distinto sentido a una misma tarea.<br>**Fabricio.** Mezclar variantes o plataformas puede ocultar diferencias entre grupos.<br>**Renzo.** Una observación solo permite sacar conclusiones sobre el contexto registrado.<br>**Brayan.** Distinguir W de kWh evita confundir la potencia instantánea con la energía consumida. |
 
-Las fuentes históricas se conservan en el [informe AV1, pp. 11–14](output/pdf/upc-pre-202610-1asi0732-9100-teralume-report-av1.pdf), el [informe TB1, p. 10](output/pdf/upc-pre-202610-1asi0732-9100-teralume-report-tb1.pdf) y el [Performance TB1, p. 1](output/pdf/upc-pre-202610-1asi0732-9100-teralume-performance-tb1.pdf).
+Las fuentes históricas se conservan en el [informe AV1, pp. 11–14](output/pdf/upc-pre-202610-1asi0732-9100-teralume-report-av1.pdf), el [informe TB1, p. 10](output/pdf/upc-pre-202610-1asi0732-9100-teralume-report-tb1.pdf) y el [Performance TB1, p. 1](output/pdf/upc-pre-202610-1asi0732-9100-teralume-performance-tb1.pdf). La evaluación individual de TB2 consta en el [Performance calificado, p. 1](https://github.com/teralume/energycore-report/blob/6215e6322d0814eb2634208b2d23d358f36374fb/output/pdf/upc-pre-202610-1asi0732-9100-teralume-performance-tb2.pdf).
 
 <div style="page-break-after: always;"></div>
 
@@ -1406,6 +1432,43 @@ El análisis Dart más reciente terminó sin issues. La compilación Angular ter
 
 #### 6.2.1.2 Code Quality and Code Security
 
+**Medición inicial del 28 de noviembre de 2026.** Se evaluaron tres revisiones con SonarQube Community Build 26.11.0, en una instancia local. Se usó el perfil integrado *Sonar way core* para Java, TypeScript, JavaScript y HTML. La columna de incidencias cuenta hallazgos abiertos distintos. La duplicación expresa el porcentaje de líneas que SonarQube identifica como duplicadas.
+
+| Componente y revisión | Alcance del análisis | Líneas de código | Incidencias | Duplicación |
+|:--|:--|--:|--:|--:|
+| [Backend · `3f74d478`](https://github.com/teralume/energycore-platform/tree/3f74d4780a34f96958c6fe4626400d44a9a9f918) | Proyecto Maven, fuentes y pruebas Java | 15 460 | 5 | 0,0 % |
+| [Webapp · `dd4c9eb9`](https://github.com/teralume/energycore-webapp/tree/dd4c9eb934c8d70b735b2478adf5f41c2b1a6c64) | Aplicación Angular en `src`, con los archivos `.spec.ts` clasificados como pruebas | 42 902 | 76 | 1,6 % |
+| [Landing · `303f76b0`](https://github.com/teralume/energycore-website/tree/303f76b00090eb30ef0ac1bd99867e7832f1059e) | HTML, JavaScript y CSS de la página, con los tests en `test` | 3 974 | 0 | 6,1 % |
+
+![Resumen de SonarQube del backend de EnergyCore en la pestaña Overall Code](assets/evidence/tb2/sonarqube-backend.png)
+
+**Figura 6.2. Lectura del panel del backend.** El Quality Gate *Sonar way* devolvió `OK` en los tres análisis. Al ser la primera medición de cada proyecto, el servidor devolvió cero condiciones evaluadas. En *Overall Code*, dos hallazgos del backend afectan la seguridad, tres la fiabilidad y uno la mantenibilidad. Un mismo hallazgo afecta dos categorías, de ahí que el total de incidencias distintas sea cinco. El panel indica 0,0 % de cobertura porque este análisis carece de un informe JaCoCo importado. [Resultados del backend](assets/evidence/tb2/sonarqube-backend.json) · [Resultados de la webapp y la landing](assets/evidence/tb2/sonarqube-web.json).
+
+**Hallazgos de la medición inicial.** En el backend, Sonar señaló la configuración de protección CSRF con impacto alto. Corresponde contrastarla con los mecanismos de autenticación de las rutas y comprobar la decisión con pruebas. En Angular, 32 hallazgos corresponden a etiquetas sin texto o sin asociación con el control de formulario (`Web:S6853`), y 20 al uso de promesas (`typescript:S6544`). La primera corrección se puede verificar enfocando el campo desde su etiqueta y comprobando su nombre accesible. En la landing, el escáner midió un 6,1 % de duplicación aun con cero incidencias abiertas.
+
+**Cómo repetir la medición.** Se selecciona la revisión de la tabla y se configura el servidor y el token mediante `SONAR_HOST_URL` y `SONAR_TOKEN`. Para Java se ejecuta `mvnw clean verify` con Temurin 17 y luego `mvnw test-compile org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar -Dsonar.projectKey=energycore-platform -Dsonar.qualitygate.wait=true`. Para los sitios se usó SonarScanner CLI 8.5.0.16571 con las rutas de fuentes y pruebas del [registro de los dos proyectos](assets/evidence/tb2/sonarqube-web.json). La medición fue local. La edición instalada carece de analizador Dart, por lo que la tabla cubre los tres componentes indicados.
+
+**Comprobación inicial de las pruebas.** En la revisión inicial, JBR 21 produjo 11 fallos de aserción en Mockito. La repetición completa con Temurin 17, la versión mayor configurada en CI, terminó con 88 pruebas aprobadas. GitHub Actions confirmó las mismas 88 pruebas en el [run del 28 de noviembre](https://github.com/teralume/energycore-platform/actions/runs/46166048213).
+
+**Verificación después de las correcciones de TB2.** Se repitió la medición inicial en ambos proyectos y se analizaron las ramas de corrección con el mismo servidor, perfil y alcance de fuentes. El identificador de cada revisión permite consultar el código exacto. Los enlaces de las pruebas abren las ejecuciones de GitHub Actions.
+
+| Componente y revisión final | Incidencias antes → después | Pruebas aprobadas antes → después | Cobertura global final | Cobertura del código nuevo | Quality Gate final |
+|:--|--:|--:|--:|--:|:--|
+| [Backend](https://github.com/teralume/energycore-platform/pull/1) · [`54f8ae2f`](https://github.com/teralume/energycore-platform/tree/54f8ae2fbbeb2bd766b370caee7e755adba0e579) | 5 → 0 | [88](https://github.com/teralume/energycore-platform/actions/runs/46166048213) → [96](https://github.com/teralume/energycore-platform/actions/runs/46171910897) | 51,4 % | 83,3 % | OK |
+| [Webapp](https://github.com/teralume/energycore-webapp/pull/1) · [`3a880294`](https://github.com/teralume/energycore-webapp/tree/3a880294ce1635de5b96e6112782c4d2c72fc493) | 76 → 0 | [5](https://github.com/teralume/energycore-webapp/actions/runs/37321265630) → [43](https://github.com/teralume/energycore-webapp/actions/runs/46171947266) | 20,2 % | 85,4 % | OK |
+
+La primera medición carecía de archivos de cobertura. En la revisión final se importaron JaCoCo XML para Java y LCOV para Angular. El umbral del 80 % se aplica al código nuevo. La cobertura global indica cuánto del proyecto completo ejercita la suite. El registro conserva las condiciones, las métricas y los identificadores de cada análisis. [Comparación por regla, revisión y ejecución](assets/evidence/tb2/sonarqube-remediation.json).
+
+**Backend.** La API comprueba el origen de las escrituras de navegador y conserva la validación CSRF de Spring cuando la procedencia es ambigua. Las pruebas HTTP comprueban el origen de la web autorizada, las solicitudes con cookies, el rechazo de orígenes ajenos y el acceso del cliente nativo. En telemetría se calculan duraciones con zona horaria. La conversión de nombres conserva siglas e identificadores entrecomillados. En PostgreSQL 18 se comprobó que la reparación puede repetirse y conserva las restricciones ajenas a la columna de estado y respeta el esquema de destino. [Criterios de OWASP sobre procedencia de solicitudes](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html#fetch-metadata-headers).
+
+![Quality Gate del backend después de corregir los hallazgos de TB2](assets/evidence/tb2/sonarqube-backend-after.png)
+
+**Webapp.** Se asociaron las etiquetas a sus controles nativos, y Angular ahora espera la carga inicial de 20 páginas antes de declararlas estables. La suite comprueba también la selección de dispositivos, el filtro de fechas, las preferencias, los títulos de reportes y la interacción con la gráfica. La compilación de producción forma parte de la verificación en GitHub Actions.
+
+![Quality Gate de la webapp después de corregir los hallazgos de TB2](assets/evidence/tb2/sonarqube-webapp-after.png)
+
+**Reproducción.** En el backend, ejecutar `mvnw.cmd clean verify` con Java 17 y después el objetivo Sonar de Maven indicado arriba, en el mismo directorio y sin limpiar `target`. En la webapp, ejecutar `npm ci`, `npm run test:coverage`, `npm run build` y `sonar-scanner -Dsonar.qualitygate.wait=true` con el servidor y el token de análisis configurados. El archivo `sonar-project.properties` define el alcance y la ruta de LCOV.
+
 La revisión de calidad usa una matriz de controles preventivos y verificables.
 
 | Control | Implementación actual | Riesgo remanente / acción |
@@ -1718,7 +1781,7 @@ Se recibió el Markdown de ShiftTech Solutions, equipo de AutoService del NRC 91
 | 09/11/2026 | Recepción del archivo aportado por el Team Leader. | Auditoria-EnergyCore.md, conservado sin modificar. |
 | 09/11/2026 | Lectura de las seis observaciones y registro de respuesta. | Contenido recibido en 6.4.2.3 y tratamiento en 6.4.2.4. |
 
-Las fechas de corrección y repetición de los recorridos se registrarán cuando esas actividades se ejecuten.
+El 29/11/2026 Teralume repitió los recorridos de la landing publicada y verificó los componentes Angular y Flutter modificados. Los entornos y resultados figuran en §6.4.2.4.
 
 #### 6.4.2.3 Contenido de auditoría recibida
 
@@ -1841,19 +1904,22 @@ Se revisó el reporte proporcionado por el equipo y se realizaron pruebas explor
 
 #### 6.4.2.4 Resumen de modificaciones para subsanar hallazgos
 
-Se registró la respuesta inicial a las seis observaciones. Esta edición incorpora el informe recibido y su tratamiento documental. Las correcciones funcionales y la comprobación posterior se registrarán con su commit y evidencia cuando se realicen.
+El 29 de noviembre Teralume verificó cada corrección en el entorno indicado. La transcripción precedente conserva la evaluación original de ShiftTech.
 
-| Hallazgo original | Prioridad recibida | Tratamiento inicial | Cambio a comprobar |
-|:--|:--|:--|:--|
-| L-01 | Media | Incorporado al registro de correcciones. | Enlazar el acuerdo de servicio desde la navegación pública y revisar su destino. |
-| L-02 | Baja | Contrastar el recorrido antes de decidir el cambio. | Comprobar si el plan seleccionado se conserva después del login. El propio auditor identifica el impacto como hipótesis. |
-| W-01 | Media | Incorporado al registro de correcciones. | Validar el nombre obligatorio junto al campo y garantizar que el mensaje de error sea visible sobre el diálogo. |
-| W-02 | Baja | Incorporado al registro de correcciones. | Distinguir habitaciones sin dispositivos asignados de aquellas que aún no tienen lecturas. |
-| M-01 | Media | Incorporado al registro de correcciones. | Utilizar Habitaciones como etiqueta breve y comprobar su visualización completa. Se conserva la referencia a la captura solicitada. |
-| M-02 | Baja | Incorporado al registro de correcciones. | Reservar espacio desplazable para el botón Nueva alerta y comprobar que no cubra tarjetas. Se conserva la referencia a la captura solicitada. |
+| Hallazgo | Cambio aplicado | Resultado de la comprobación |
+|:--|:--|:--|
+| L-01 | El pie enlaza al acuerdo de servicio académico. | Se enfocó el enlace en GitHub Pages y se abrió con Enter. El navegador llegó al encabezado del acuerdo en el informe. |
+| L-02 | El bloque de precios explica que los tres botones abren el login y que el plan se elige dentro de la aplicación. | Se verificaron el aviso y los tres destinos públicos. El recorrido observado termina en el acceso. |
+| W-01 | El formulario asocia el mensaje de campo obligatorio con el nombre y comprueba también la dirección. | La prueba abrió el diálogo con un nombre compuesto por espacios. El campo quedó marcado como inválido, el error apareció dentro del formulario y la fachada recibió cero llamadas de creación. |
+| W-02 | El mensaje de consumo vacío distingue la falta de asignación de la falta de lecturas. | Se probaron dos estados de la sede activa, con y sin habitación asignada. Solo el primero activa el texto que explica la falta de lecturas del período. |
+| M-01 | La pestaña de gestión dice «Habitaciones» y el panel de energía conserva «Consumo por habitación». | La etiqueta cupo completa a 360 y 430 píxeles lógicos. Tocarla abrió la habitación de prueba «Laboratorio». |
+| M-02 | La lista desplazable y la acción «Nueva alerta» ocupan zonas verticales independientes. | Con ocho alertas, se desplazó la lista hasta la última tarjeta. Su borde inferior quedó por encima del botón en los dos anchos. |
 
-La aplicación de los cambios se verificará con los pasos originales del auditor. Las observaciones de AutoService en 6.4.1 corresponden a la auditoría realizada por Teralume.
+[Recorrido en la landing pública](assets/evidence/tb2/shifttech/landing-retest.json) · [Pruebas Angular](https://github.com/teralume/energycore-webapp/blob/2be1503560b527d997e2a4eee454df20be62acfa/src/app/shifttech-audit.spec.ts) · [Pruebas Flutter](https://github.com/teralume/energycore-mobile/blob/ec00387515aefe53d8ef17290d95927361b7b61a/flutter/test/shifttech_audit_test.dart) · [Registro de los seis casos](assets/evidence/tb2/shifttech/retest.json).
 
+<p align="center"><img src="assets/evidence/tb2/shifttech/M-01.png" width="185" alt="Pestaña Habitaciones abierta en Flutter"> <img src="assets/evidence/tb2/shifttech/M-02.png" width="185" alt="Última alerta visible por encima de Nueva alerta"></p>
+
+**Figura 6.4.2.** Capturas propias de la repetición a 360 píxeles lógicos, con una sede y alertas de prueba. Los originales que ShiftTech mencionó siguen identificados en §6.4.2.3.
 
 # Capítulo VII DevOps Practices
 
@@ -1900,6 +1966,10 @@ Se comparan GitHub Actions, GitLab CI/CD y Jenkins según seis criterios derivad
 
 **Fuente diagram-as-code:** [`ci-pipeline.puml`](assets/diagrams/source/ci-pipeline.puml).
 
+![Pasos completados del job del backend en GitHub Actions](assets/evidence/tb2/backend-ci.png)
+
+**Figura 7.1. Pruebas y compilación del backend.** El 28 de noviembre se ejecutó el workflow sobre `develop`. La revisión `3f74d478` pasó las 88 pruebas de JUnit y Cucumber, construyó la imagen y publicó el paquete. Los pasos se pueden abrir en el [job original de GitHub Actions](https://github.com/teralume/energycore-platform/actions/runs/46166048213/job/141043691859).
+
 | Repositorio | Static gate | Test gate | Build artifact |
 |:--|:--|:--|:--|
 | `energycore-platform` | Compilación Java y Dockerfile | JUnit unitario + integración Spring/H2 + Cucumber BDD | JAR, reportes Surefire e imagen Docker verificada |
@@ -1934,6 +2004,10 @@ La versión se asociará con un tag, release notes, checksums y una matriz de co
 
 ### 7.2.2 Stages Deployment Pipeline Components
 
+![Artefactos del backend publicados por la ejecución de CI](assets/evidence/tb2/backend-delivery.png)
+
+**Figura 7.2. Entrega del paquete verificado.** En la misma ejecución del 28 de noviembre, Actions publicó dos artefactos identificados con el SHA del backend. Uno contiene el JAR y el otro los resultados de Surefire. El resumen registra ambos tamaños y sus digestos. El job de Cloud Run se omitió en esta corrida. [Resumen y artefactos](https://github.com/teralume/energycore-platform/actions/runs/46166048213) · [Identificadores y digestos](assets/evidence/tb2/github-actions.json).
+
 La matriz distingue la implementación actual de su evolución propuesta. Las etapas objetivo no se contabilizan como jobs ejecutados en Actions.
 
 | Etapa | Control o salida | Estado comprobable |
@@ -1965,6 +2039,10 @@ El backend se empaqueta con un Dockerfile multi-stage y se ejecuta como usuario 
 </p>
 
 **Fuente diagram-as-code:** [`production-deployment.puml`](assets/diagrams/source/production-deployment.puml).
+
+![GitHub Pages muestra build y deploy de la landing con el enlace al sitio](assets/evidence/tb2/landing-deploy.png)
+
+**Figura 7.3. Despliegue de la landing.** El 5 de octubre, GitHub Pages construyó la revisión `303f76b` de `energycore-website` y publicó el sitio. El paso `deploy` terminó en 52 s y dejó el enlace a la landing. Este flujo pertenece al repositorio del sitio y es independiente del pipeline de Cloud Run. [Ejecución de Pages](https://github.com/teralume/energycore-website/actions/runs/37321268645) · [Job de despliegue](https://github.com/teralume/energycore-website/actions/runs/37321268645/job/111801103663).
 
 El rollback de Cloud Run debe seleccionar la revisión anterior; Firebase Hosting permite volver a una release previa; Android requiere publicar un nuevo APK corregido. La base de datos necesita migraciones compatibles hacia atrás antes de automatizar el rollback de aplicación.
 
@@ -2141,13 +2219,45 @@ El diseño compara tareas sobre datos sintéticos; no busca demostrar ahorro el�
 
 Se distingue la hipótesis estadística de la meta práctica. Detectar alguna mejora no demuestra, por sí solo, una reducción de 20 % o un aumento de 20 puntos porcentuales. Las metas se conservarán al interpretar estimaciones e intervalos.
 
-| ID y alcance | Hipótesis nula H0 | Hipótesis alternativa HA | Meta práctica |
-|:--|:--|:--|:--|
-| H1, primaria: tiempo en EC-01 | La razón de medianas de tiempo penalizado, tratamiento/control, es ≥ 1. | La razón de medianas es < 1. | Razón ≤ 0.80: al menos 20 % menos tiempo penalizado. |
-| H2, secundaria: éxito en EC-01 | La diferencia de éxito sin ayuda, tratamiento menos control, es ≤ 0. | La diferencia es > 0. | Aumento de al menos 0.20, es decir, 20 puntos porcentuales. |
-| H3, secundaria: no inferioridad de Android | Con el tratamiento, éxito Android menos éxito web es ≤ -0.10. | La diferencia es > -0.10. | Android no queda más de 10 puntos porcentuales por debajo de web; no se exige equivalencia ni se penaliza que Android resulte mejor. |
-| H4, secundaria: recuperación en EC-03 | La proporción de recuperación sin reiniciar sesión es ≤ 0.80. | La proporción es > 0.80. | Recuperar al menos 80 % de las tareas con interrupción inducida válida, sin comandos duplicados. |
-| H5, secundaria: errores en EC-02 | La proporción de participantes con una selección errónea usando la vista previa es ≥ la del control. | La proporción es menor que en el control. | Reducir esa proporción al menos 30 %, con tiempo penalizado no mayor a 1.15 veces el del control. |
+**H1 · ¿La recomendación ayuda a resolver antes una alerta de consumo alto?**
+
+**H0.** Entre responsables de hogares y administradores de pequeños negocios, la mediana del tiempo penalizado para resolver una alerta de consumo alto es igual o mayor con la tarjeta que muestra la causa probable y la acción recomendada que con el panel actual.
+
+**HA.** En esos dos segmentos, la mediana del tiempo penalizado para resolver esa alerta es menor con la tarjeta de recomendación que con el panel actual.
+
+**Decisión de producto (EC-01).** Una reducción del 20 % o más justificaría considerar el cambio junto con el éxito sin ayuda y los errores críticos. Si la persona abandona, pide ayuda o termina sin completar la acción, la tarea recibe 600 s en el análisis.
+
+**H2 · ¿Más personas eligen por sí mismas la acción correcta?**
+
+**H0.** Entre responsables de hogares y administradores de pequeños negocios, la proporción que resuelve correctamente una alerta de consumo alto sin ayuda en 600 s o menos es igual o menor con la tarjeta de recomendación que con el panel actual.
+
+**HA.** En la misma tarea de la alerta, una proporción mayor de responsables de hogares y negocios completa la acción correcta sin ayuda en 600 s con la tarjeta de recomendación que con el panel actual.
+
+**Decisión de producto (EC-01).** La meta es un aumento de 20 puntos porcentuales. Pasar de 60 % a 80 % ilustra ese umbral.
+
+**H3 · ¿La recomendación funciona con suficiente consistencia en Android y en la web?**
+
+**H0.** Al resolver una alerta con la misma tarjeta, la tasa de éxito sin ayuda en 600 s entre los participantes asignados a Android queda al menos 10 puntos porcentuales por debajo de la de los asignados a la web.
+
+**HA.** Al resolver la alerta con la tarjeta, la diferencia de éxito sin ayuda en 600 s entre Android y web, calculada como Android menos web, supera −10 puntos porcentuales.
+
+**Decisión de producto (EC-01).** El margen de no inferioridad es 10 puntos porcentuales. La comparación conserva los pesos previstos para hogares y negocios en ambas plataformas.
+
+**H4 · ¿Se puede retomar la tarea después de una interrupción de red?**
+
+**H0.** Entre los participantes de hogares y negocios que sufren la interrupción de prueba, el 80 % o menos recupera la tarea con el botón «Reintentar» dentro de los 120 s posteriores al retorno de la red, sin volver a iniciar sesión ni duplicar comandos.
+
+**HA.** En esa prueba de desconexión, más del 80 % de los participantes que sufren el corte recupera la tarea en 120 s con «Reintentar», manteniendo la sesión y enviando el comando una sola vez.
+
+**Decisión de producto (EC-03).** Se evalúa la interfaz de recuperación contra un umbral fijo. Al informar el resultado se mostrarán el número de recuperaciones y el de interrupciones válidas.
+
+**H5 · ¿La vista previa evita seleccionar dispositivos equivocados?**
+
+**H0.** Al aplicar una acción a un grupo de dispositivos de prueba, la proporción de responsables de hogares y negocios que selecciona al menos un dispositivo equivocado es igual o mayor con la vista previa de dispositivos afectados que con la confirmación genérica.
+
+**HA.** En la misma tarea de grupo, la proporción de responsables de hogares y negocios que selecciona al menos un dispositivo equivocado es menor con la vista previa que con la confirmación genérica.
+
+**Decisión de producto (EC-02).** La meta es reducir en al menos 30 % la proporción de personas con una selección errónea. La mediana del tiempo penalizado con la vista previa debe quedar dentro de 1,15 veces la del control.
 
 El tiempo penalizado y los denominadores se definen en 8.2.3. Si el control de EC-02 no registra errores, la reducción relativa no se puede calcular: se informará la diferencia absoluta y no se atribuirá un 30 % de mejora.
 
@@ -2266,7 +2376,7 @@ Se mostrarán intervalos y tamaños de efecto, incluso si contradicen la expecta
 
 ### 8.2.8 Web and Mobile Tracking Plan
 
-La instrumentación es trabajo To-Be de TS-01, TS-02A y TS-02B. Los nombres siguientes constituyen el contrato propuesto; no se afirma que ya se recolecten. Web y Flutter deberán producir los mismos campos para una misma acción.
+El ensayo técnico implementa en el navegador parte del contrato de TS-01, TS-02A y TS-02B. El registro identifica condición, escenario y desenlace; la confirmación se etiqueta como simulación local. El contrato completo incluye eventos para la integración posterior con la API y Flutter.
 
 | Evento | Momento | Campos específicos |
 |:--|:--|:--|
@@ -2384,9 +2494,126 @@ La rúbrica asigna 2 puntos al Product y Sprint Backlog To-Be: requiere prioriza
 
 La condición común de cierre de cada tarea será enlazar el cambio y la prueba del criterio al commit correspondiente. El [Sprint Planning completo](planning/sprint-planning-av2.md) conserva dependencias, estados y condiciones de salida. Las 132 h son suma de estimaciones; no determinan la duración de los sprints ni acreditan disponibilidad. El equipo deberá asignar responsables y confirmar capacidad antes de comprometer la ejecución.
 
+### 8.3.3 Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle
+
+El producto de referencia permite consultar consumos y operar dispositivos. Para ensayar una recomendación hace falta saber qué versión vio cada participante, qué tarea intentó y cómo terminó. En este corte se puede seguir el código hasta las ejecuciones de CI. La evidencia de cada componente delimita qué se puede demostrar antes del piloto.
+
+#### 8.3.3.1 To-Be Sprint Backlogs
+
+El [desglose de los sprints](planning/sprint-planning-av2.md) y las 26 tareas de §8.3.2 suman 53 SP y 132 horas **estimadas**. La secuencia de aceptación es la siguiente.
+
+| Sprint | Qué se debe poder demostrar | Evidencia disponible al 29/11 |
+|:--|:--|:--|
+| 5 · Medición (52 h) | Registrar la condición y respetar el rechazo o retiro. | EC-01 mantuvo una condición por recorrido y eliminó la traza al retirarse. Se comprobó en dos anchos de navegador. Queda la instrumentación nativa de Flutter. |
+| 6 · Recomendación (40 h) | Explicar la carga e identificar un único equipo. | Ambas condiciones mostraron 900, 350 y 120 W. Solo el tratamiento identificó la climatización y recomendó pausarla. El comando del ensayo se confirmó en memoria. |
+| 7 · Recuperación (40 h) | Al recuperar la red, un comando aceptado una vez produce un solo cambio y queda rastreable en los datos. | Hay suites y monitor del servicio. Falta correlacionar la interrupción, el reintento y el estado final en el mismo caso experimental. |
+
+#### 8.3.3.2 Implemented To-Be Landing Page Evidence
+
+La landing publicada ofrece acceso a la aplicación. La prueba de navegación ST-01 abrió el registro y la recuperación desde el login. Esta ruta sirve como entrada al producto de referencia. Para atribuir un efecto a una futura landing experimental haría falta registrar la versión expuesta y su conversión. [Captura de la navegación](assets/evidence/av2/public-navigation/landing.png) · [Despliegue de GitHub Pages](https://github.com/teralume/energycore-website/actions/runs/37321268645).
+
+#### 8.3.3.3 Implemented To-Be Frontend-Web Application Evidence
+
+La webapp 4.0.0 incorpora el ensayo EC-01 en una página de investigación. Las dos condiciones cargan la misma instantánea y permiten elegir un equipo y confirmar su pausa. El tratamiento incorpora la explicación. La traza se descarga al cerrar la tarea; las acciones del simulador se confirman localmente. [Código del ensayo](https://github.com/teralume/energycore-webapp/tree/2be1503560b527d997e2a4eee454df20be62acfa/public/experiments/ec-01) · [CI de main](https://github.com/teralume/energycore-webapp/actions/runs/46304921645).
+
+#### 8.3.3.4 Implemented To-Be Native-Mobile Application Evidence
+
+El APK Android 1.0.0 de entrega contiene la dirección HTTPS de la API de EnergyCore y está firmado con la clave de depuración. El recorrido anterior en emulador conserva capturas del acceso, los dispositivos y la potencia por habitación. El workflow de Flutter compiló Android y la aplicación para simulador iOS. Para ERQ-03 se necesita que la misma tarea y la misma variante corran en Android y web. Para ERQ-05 se necesita observar el momento del corte, la restauración y la cantidad de comandos aplicados. [Recorrido móvil documentado](presentation/evidence-audit-2026-09-06.md) · [Builds Android e iOS](https://github.com/teralume/energycore-mobile/actions/runs/37321280273).
+
+#### 8.3.3.5 Implemented To-Be RESTful API and/or Serverless Backend Evidence
+
+El backend candidato corrige los intervalos de telemetría y comprueba la procedencia de escrituras desde navegadores. En PostgreSQL se verificó que la reparación de restricciones conserva las ajenas a la columna intervenida. La suite de Java aprobó 96 pruebas. La repetición histórica de TB1 detectó un escenario que buscaba lecturas en un periodo fijo. En AV2 se verificó la corrección usando la fecha de la lectura creada por el propio escenario. Para el ensayo hacen falta datos semilla reproducibles y una clave que permita distinguir un reintento de una segunda acción. [PR del backend](https://github.com/teralume/energycore-platform/pull/1) · [Pruebas de la candidata](https://github.com/teralume/energycore-platform/actions/runs/46171910897) · [Ejecución histórica de TB1](https://github.com/teralume/energycore-platform/actions/runs/46270077350).
+
+#### 8.3.3.6 Team Collaboration Insights
+
+El 29/11/2026 el Team Leader autorizó la integración en develop y main sin esperar aprobación de un compañero. Después de verificar la CI de main, Teralume publicó [backend 4.0.0](https://github.com/teralume/energycore-platform/releases/tag/release/4.0.0) y [webapp 4.0.0](https://github.com/teralume/energycore-webapp/releases/tag/release/4.0.0). Ambos workflows verificaron y empaquetaron el código. Los jobs opcionales de despliegue de Cloud Run y Firebase quedaron omitidos. [CI de la API](https://github.com/teralume/energycore-platform/actions/runs/46304318761) · [CI de la webapp](https://github.com/teralume/energycore-webapp/actions/runs/46304921645).
+
+### 8.3.4 To-Be Validation Interviews
+
+#### 8.3.4.1 Diseño de entrevistas
+
+El protocolo de §6.3.1 define los segmentos objetivo y las tareas. Para la comparación To-Be, la ficha vincula la plataforma, la variante y la revisión exacta con el inicio, la acción elegida, la ayuda recibida y el desenlace. Se conserva la autorización de uso antes de incorporar extractos de una sesión.
+
+#### 8.3.4.2 Registro de entrevistas
+
+La grabación de descubrimiento de §2.2.2 recoge cómo una persona identifica consumos a partir de su recibo. Para esta sección se requiere una sesión en que un representante del segmento utilice la versión To-Be. La comprobación de archivos de este corte no aporta una sesión identificada con tarea, variante y resultado.
+
+### 8.4 Experiment Aftermath & Analysis
+
+#### 8.4.1 Analysis and Interpretation of Results
+
+**Ensayo técnico EC-01.** En una [instantánea de demostración](assets/evidence/implemented/energy-power-smoke.json), climatización, estación de trabajo e iluminación suman 1 370 W. La tarea pide pausar, en una sala que quedará vacía, solo el equipo de mayor potencia. El control muestra las tres lecturas; el tratamiento añade que la climatización aporta 900 W y recomienda actuar únicamente sobre ese equipo. Los botones de selección y confirmación son iguales.
+
+| Caso ejecutado | Resultado observado |
+|:--|:--|
+| Selección incorrecta seguida de la correcta | Cuatro recorridos, uno por condición y ancho, registraron un error, una sola confirmación y un único cierre. El inicio y la confirmación comparten identificador de operación. |
+| Ayuda, abandono y vencimiento | Seis recorridos cerraron con el motivo correspondiente. Se conservó el tiempo observado por separado de los 600 000 ms de penalización. Para el vencimiento se adelantó el reloj del navegador. |
+| Rechazo y retirada | En cuatro recorridos, rechazar o retirar el consentimiento dejó la memoria sin traza y sin opción de exportación. |
+| Alcance | Catorce recorridos en navegador a 1 280 y 390 px, diez trazas exportables y cero participantes. El tiempo de un agente automático no estima el tiempo de una persona; el ancho de 390 px comprueba la web estrecha. |
+
+![Panel de tratamiento del ensayo de recomendación](assets/evidence/tb2/ec01/treatment.png)
+
+**Figura 8.4.1.** La recomendación identifica un dispositivo y la persona conserva el control de la confirmación. El [panel de referencia](assets/evidence/tb2/ec01/control.png) presenta las mismas tres lecturas. El ZIP complementario permite abrir el archivo ec-01/index.html y ejecutar ambas condiciones sin cuenta. [Instrumento](https://github.com/teralume/energycore-webapp/tree/2be1503560b527d997e2a4eee454df20be62acfa/public/experiments/ec-01) · [Prueba reproducible](scripts/rehearse-ec01.cjs) · [Resultados y trazas](assets/evidence/tb2/ec01/rehearsal.json).
+
+| Pregunta del análisis | Resultado disponible | Interpretación |
+|:--|:--|:--|
+| ¿La candidata satisface los controles técnicos? | Backend 5 → 0 y webapp 76 → 0 incidencias abiertas. Cobertura de código nuevo 83,3 % y 85,4 %, respectivamente. | Ambos componentes superaron el umbral de 80 % con la misma configuración de análisis. La cobertura global quedó en 51,4 % y 20,2 %. |
+| ¿Mejoró la resolución de alertas (H1–H2)? | No se dispone de tiempos y desenlaces individuales por condición. | No se puede estimar la reducción de la mediana ni la diferencia en puntos porcentuales. El diseño conserva el límite de 600 s y el tratamiento de abandonos de §8.2. |
+| ¿Se mantiene el éxito entre plataformas (H3)? | Hay compilaciones y pruebas técnicas. Falta la misma tarea asignada y observada en web y Android. | La diferencia de éxito y su intervalo de confianza quedan sin estimar. |
+| ¿Se recupera la operación y disminuyen las selecciones erróneas (H4–H5)? | Falta un registro de interrupciones válidas y de selecciones por participante. | No hay denominador para la tasa de recuperación ni una tasa de error del control con la que comparar. |
+
+El ensayo permite pasar a preparar las sesiones con personas: el instrumento distingue éxito autónomo, selección incorrecta, ayuda y abandono. El panel general sigue siendo la referencia. Una reducción del recibo requeriría además consumos y tarifas de períodos comparables.
+
+#### 8.4.2 Re-scored and Re-prioritized Question Backlog
+
+Después del ensayo, la primera decisión con usuarios sigue siendo EC-01 (ERQ-01 y ERQ-02). La tarea y la exportación ya se pueden reproducir. La recuperación tras perder la red y la paridad con Flutter requieren una comprobación técnica adicional. Las puntuaciones de §8.1.4 conservan su valor histórico hasta aplicar la pauta de clase.
+
+| Preguntas | Decisión del corte | Evidencia necesaria para volver a priorizar |
+|:--|:--|:--|
+| ERQ-01 y ERQ-02 · tiempo y acción correcta | Pasar del diseño de pantallas a observar la primera tarea en cada condición. | Registros consentidos de personas, con variante, tiempo, ayuda y desenlace. |
+| ERQ-05 · recuperación | Conservarla como comprobación de seguridad del flujo móvil. | Corte y retorno de red observados, tiempo de recuperación y recuento de cambios efectivos. |
+| ERQ-04 y ERQ-03 · alcance y paridad | Estudiar alcance con dispositivos de prueba y paridad con la misma tarea en los dos clientes. | Selecciones erróneas por condición y éxitos con denominadores comparables por plataforma. |
+
+Las posiciones y puntuaciones numéricas anteriores siguen identificadas como línea base. Recalcularlas ahora mezclaría verificaciones de software con evidencia de uso.
+
+### 8.5 Continuous Learning
+
+#### 8.5.1 Shareback Session Artifacts: Learning Workflow
+
+Para reproducir el aprendizaje del equipo, abrir el ensayo del ZIP y comparar una selección incorrecta seguida de éxito con una retirada. La primera conserva el error en el JSON; la segunda elimina la traza. Esta diferencia explica por qué catorce recorridos produjeron diez trazas exportables.
+
+La siguiente pauta permite que otro integrante reproduzca los hallazgos en la revisión por pares. La constancia de la sesión se completará con su fecha, asistentes, observaciones y acuerdos cuando ocurra.
+
+| Qué mostrar al equipo | Qué aprendimos del artefacto | Decisión que debe quedar registrada |
+|:--|:--|:--|
+| [Escenario que falló en TB1](https://github.com/teralume/energycore-platform/actions/runs/46270077350) y [ejecución corregida](https://github.com/teralume/energycore-platform/actions/runs/46270089771) | Un periodo fijo deja de contener la lectura creada al avanzar el calendario. | En pruebas de reportes, construir el periodo a partir de la lectura del escenario. |
+| [Medición antes y después](assets/evidence/tb2/sonarqube-remediation.json) | Una primera medición con cero condiciones evaluadas y una evaluación posterior con cobertura importada permiten conclusiones distintas. | Presentar por separado incidencias, cobertura nueva y global, pruebas y SHA. |
+| [Build móvil](https://github.com/teralume/energycore-mobile/actions/runs/37321280273) y guion de validación | Compilar para dos plataformas deja abierta la pregunta sobre cómo una persona recupera su tarea. | Pedir a quien observe el piloto que registre ayuda, desenlace y número de comandos. |
+
+### 8.6 To-Be Software Platform Pre-launch
+
+#### 8.6.1 About-the-Product Intro Video
+
+La edición TB2 dura **1 min 13 s** y utiliza escenas de la grabación del Sprint 1. Muestra el centro operativo, los dispositivos, las rutinas, el consumo, las lecturas y los reportes, con narración y subtítulos en español. Los testimonios de los segmentos objetivo requieren material de las sesiones. [Ver la demostración en la landing](https://teralume.github.io/energycore-website/#product-demo) · [Descargar el MP4](output/media/tb2/upc-pre-202610-1asi0732-9100-teralume-about-the-product-sprint-1.mp4) · [Subtítulos](output/media/tb2/upc-pre-202610-1asi0732-9100-teralume-about-the-product-sprint-1.es.vtt).
+
+[![Fotogramas de la demostración de EnergyCore](assets/evidence/tb2/ec01/product-video.jpg)](https://teralume.github.io/energycore-website/#product-demo)
+
+#### 8.6.2 Resumen usando GEES Framework · Matriz de evaluación ética y de impacto
+
+| Contexto | Persona afectada y decisión de ingeniería | Riesgo y verificación |
+|:--|:--|:--|
+| Global | Un hogar o negocio puede usar otro idioma, calendario local o plataforma. Mantener unidades explícitas y calcular los intervalos de las lecturas con zona horaria. | Un día mal delimitado puede atribuir el consumo al periodo equivocado. Contrastar la misma lectura y fecha en ambos clientes. |
+| Económico | Quien administra una sede decide si una acción justifica una interrupción. Mostrar el alcance y distinguir potencia instantánea (W) de energía acumulada (kWh). | La captura y los datos de prueba no permiten prometer una reducción del recibo. Para estimarla se necesita tarifa y consumo medido del periodo. |
+| Ambiental | Una recomendación podría reducir tiempo de encendido. Mantener la confirmación de la persona a cargo antes de operar equipos. | Un equipo desconectado a destiempo puede trasladar o aumentar el consumo. Comparar kWh de periodos equivalentes y registrar efectos adversos. |
+| Social | Las personas usuarias necesitan entender el control, conservar su decisión y poder declinar la observación. Se verificó la asociación entre etiquetas y controles web. | Comprobar la tarea con teclado y con personas de ambos segmentos, recoger consentimiento y excluir datos identificables de los eventos. |
+
+Se publicó el código de la API y de la webapp 4.0.0. La recomendación se ofrece en el ensayo de demostración. Para incorporarla al panel general hacen falta resultados de usuarios y una prueba de recuperación en Android. Las cuatro dimensiones de la matriz corresponden al [Student Outcome 4 de ABET](https://www.abet.org/wp-content/uploads/2025/12/2026-2027_EAC_Criteria.pdf).
+
 # Conclusiones
 
 ## Conclusiones y recomendaciones
+
+El ensayo de TB2 comprobó que las dos condiciones parten de los mismos 1 370 W, que el tratamiento identifica el equipo de 900 W y que un abandono recibe un cierre distinto de un éxito. Esto permite explicar cómo se medirán H1 y H2 en el piloto. Los catorce recorridos se ejecutaron por software. El efecto sobre el tiempo y el acierto de hogares y pequeños negocios sigue sin medirse.
 
 La ejecución local desde IntelliJ del 09/11/2026 aprobó las 88 pruebas del backend, con 28 casos JUnit y 60 escenarios Cucumber, sin fallos, errores u omisiones. Se conservan las capturas del código y de los resultados en 6.1.1 y 6.1.2.
 
@@ -2396,9 +2623,17 @@ El incidente de facturación mostró por qué no basta con un pipeline de tests 
 
 El diseño de AV2 concentra la evaluación en una pregunta: si mostrar una explicación y una acción ayuda a resolver una tarea energética con menos tiempo y sin aumentar el riesgo. Se explicitan hipótesis nulas y alternativas, límites de la muestra, condiciones de abandono y tratamiento de fallos. El piloto de 24 personas está propuesto para revisar el protocolo e instrumentación. No se atribuyen mejoras de tiempo, ahorro eléctrico o satisfacción a un experimento todavía no realizado.
 
-Las 13 historias To-Be se descomponen en 26 tareas de 4 a 8 horas, con 132 horas estimadas y dependencias entre medición, tratamiento y recuperación. Esta planificación responde a la rúbrica de AV2. La implementación experimental y el análisis de sus resultados no se incorporan como trabajo ejecutado en esta entrega.
+Las 13 historias To-Be se descomponen en 26 tareas de 4 a 8 horas, con 132 horas estimadas y dependencias entre medición, tratamiento y recuperación. Esta planificación responde a la rúbrica de AV2. La tabla de §8.3.3 contrasta ese plan con los componentes demostrables en TB2. La decisión de pre lanzamiento depende de la validación del tratamiento.
 
-La inspección de AutoService produjo cinco hallazgos sobre navegación y accesibilidad del producto de ShiftTech. ShiftTech remitió una evaluación exploratoria de EnergyCore con seis observaciones sobre la landing, el cliente web y Android. El informe y la respuesta inicial están en 6.4.2. La validación con usuarios requiere aún sus registros de sesión. El guion, las fichas y los criterios de aceptación hacen esas actividades ejecutables, pero no reemplazan sus registros. El Student Outcome relaciona las contribuciones confirmadas por el Team Leader con decisiones sobre privacidad, interpretación de datos, claridad de la información y condiciones de operación. Las evidencias técnicas citadas conservan el alcance de lo que efectivamente comprobaron.
+Teralume identificó cinco hallazgos en AutoService. En sentido inverso, ShiftTech señaló seis observaciones de EnergyCore. Las seis se corrigieron y se volvieron a comprobar en la landing pública, los componentes Angular y los widgets Flutter. El lector puede repetir las pruebas desde los enlaces de §6.4.2.4.
+
+## Video App Validation
+
+La aplicación agrupa dispositivos por habitación y mantiene accesible la acción «Marcar todas» cuando hay varias alertas. El ensayo de §6.4.2.4 documenta ambas correcciones con widgets y pantallas de prueba. Para el video de validación se necesita una instalación desde Firebase App Distribution, la ejecución de una tarea en el dispositivo de un participante y su autorización para usar la grabación. La evidencia disponible en este corte corresponde a las pruebas de la aplicación. [Ver el flujo de compilación Android e iOS](https://github.com/teralume/energycore-mobile/actions/runs/46305918821).
+
+## Video About-the-Team
+
+La retrospectiva puede apoyarse en tres decisiones documentadas: ajustar los intervalos de las pruebas de reportes, corregir las seis observaciones de ShiftTech y separar los datos del ensayo EC-01 de las observaciones con personas. El cuadro Student Outcome identifica los aportes individuales y los criterios que cada integrante puede explicar ante cámara. La grabación de esta retrospectiva y los testimonios del equipo quedan a cargo de sus integrantes.
 
 # Bibliografía
 
@@ -2487,7 +2722,7 @@ Para esta entrega se conserva la grabación consolidada de AV1 con el nombre `up
 El contenido documental y la evidencia técnica no acreditan por sí solos estas actividades humanas:
 
 - Validación del producto: entre tres y cinco participantes por segmento, con consentimiento, registro, análisis de uso y video accesible. La entrevista previa a Catherine pertenece al needfinding.
-- Auditoría entre grupos: 6.4.1 documenta la inspección de AutoService y 6.4.2 incorpora el MD recibido de ShiftTech. Falta completar sus dos capturas referenciadas y registrar las correcciones y su nueva comprobación.
+- En AV2 se recibió la auditoría externa sin sus dos imágenes de Android. La nueva comprobación de Teralume se documenta en §6.4.2.4 con capturas propias y pruebas de regresión.
 - Revisión por pares: conservar la revisión de los cambios técnicos por otro integrante. La declaración de contribuciones no sustituye el registro de esa revisión.
 - Para la exposición se entrega el MP4 de AV1 identificado en el anexo. El Performance de AV2 recoge los aportes del cuadro ABET y las calificaciones de 20/20 con Cumplió a tiempo confirmadas por el Team Leader el 09/11/2026.
 
